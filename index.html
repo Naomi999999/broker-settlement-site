@@ -1,0 +1,4106 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>&#21048;&#21830;&#32467;&#31639;&#26680;&#31639;&#29983;&#25104;&#22120;</title>
+  <style>
+    :root {
+      --bg: #f3f6f2;
+      --paper: rgba(255, 255, 255, 0.94);
+      --paper-strong: #ffffff;
+      --ink: #18322b;
+      --muted: #60756d;
+      --line: #d2ddd7;
+      --accent: #194e43;
+      --accent-soft: #e5efea;
+      --accent-strong: #113b33;
+      --warning-bg: #fff4df;
+      --warning-ink: #8b5d13;
+      --success-bg: #e8f4ee;
+      --success-ink: #1d6146;
+      --shadow: 0 20px 48px rgba(24, 50, 43, 0.11);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(25, 78, 67, 0.16), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(117, 155, 124, 0.15), transparent 24%),
+        linear-gradient(180deg, #fafcf9 0%, var(--bg) 100%);
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 380px minmax(860px, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      height: 100vh;
+      overflow: auto;
+      padding: 24px;
+      border-right: 1px solid rgba(17, 59, 51, 0.10);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.42));
+      backdrop-filter: blur(12px);
+    }
+
+    .main {
+      padding: 24px;
+      overflow: auto;
+    }
+
+    .hero,
+    .panel,
+    .summary-card {
+      background: var(--paper);
+      border: 1px solid rgba(17, 59, 51, 0.10);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 22px;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(236, 244, 239, 0.92)),
+        var(--paper);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.15;
+      color: var(--accent-strong);
+    }
+
+    .hero p {
+      margin: 0;
+      line-height: 1.75;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .panel {
+      margin-top: 16px;
+      padding: 18px;
+    }
+
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      color: var(--accent-strong);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--accent-strong);
+    }
+
+    .section-subtle {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .form-grid,
+    .editor-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .editor-grid {
+      margin-top: 14px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.96);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(25, 78, 67, 0.12);
+    }
+
+    .button-grid {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.16s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .primary {
+      color: #ffffff;
+      background: linear-gradient(135deg, #245d51, #123a31);
+    }
+
+    .secondary {
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+      border: 1px solid rgba(17, 59, 51, 0.10);
+    }
+
+    .ghost {
+      color: var(--accent-strong);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(17, 59, 51, 0.12);
+    }
+
+    .ghost.danger {
+      color: #8a3b29;
+      border-color: rgba(138, 59, 41, 0.14);
+      background: #fff5f1;
+    }
+
+    .small-btn {
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+
+    .hint,
+    .status,
+    .card-note {
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .hint {
+      background: rgba(25, 78, 67, 0.06);
+      border: 1px dashed rgba(17, 59, 51, 0.16);
+      color: var(--muted);
+    }
+
+    .hint p {
+      margin: 0;
+    }
+
+    .hint p + p {
+      margin-top: 8px;
+    }
+
+    .status {
+      margin-top: 12px;
+      border: 1px solid rgba(29, 97, 70, 0.12);
+      background: var(--success-bg);
+      color: var(--success-ink);
+    }
+
+    .status.warn {
+      border-color: rgba(139, 93, 19, 0.16);
+      background: var(--warning-bg);
+      color: var(--warning-ink);
+    }
+
+    .summary-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      margin-bottom: 16px;
+    }
+
+    .summary-card {
+      padding: 16px 18px;
+    }
+
+    .summary-card span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .summary-card strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1.2;
+      color: var(--accent-strong);
+      word-break: break-word;
+    }
+
+    .summary-card em {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .report-head {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 1.1fr 0.8fr 1fr;
+      padding: 18px;
+      margin-bottom: 16px;
+      background:
+        linear-gradient(135deg, rgba(247, 243, 235, 0.92), rgba(255, 255, 255, 0.98)),
+        var(--paper);
+      border: 1px solid rgba(17, 59, 51, 0.10);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .report-block span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .report-block strong,
+    .report-block div {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--accent-strong);
+      word-break: break-word;
+    }
+
+    .item-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .item-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(243, 247, 245, 0.96));
+      border: 1px solid rgba(17, 59, 51, 0.10);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .item-head h3 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--accent-strong);
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .metric-strip {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      margin-top: 14px;
+    }
+
+    .metric {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(17, 59, 51, 0.08);
+    }
+
+    .metric span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 16px;
+      line-height: 1.35;
+      color: var(--accent-strong);
+      word-break: break-word;
+    }
+
+    .card-note {
+      margin-top: 14px;
+      background: rgba(232, 244, 238, 0.78);
+      border: 1px solid rgba(29, 97, 70, 0.12);
+      color: var(--success-ink);
+    }
+
+    .card-note.warn {
+      background: rgba(255, 244, 223, 0.86);
+      border-color: rgba(139, 93, 19, 0.16);
+      color: var(--warning-ink);
+    }
+
+    .manual-field.is-hidden {
+      display: none;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border-radius: 18px;
+      border: 1px solid rgba(17, 59, 51, 0.10);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1460px;
+    }
+
+    th,
+    td {
+      border: 1px solid #d6e0da;
+      padding: 10px 12px;
+      font-size: 13px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #eff5f2;
+      color: var(--accent-strong);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    td:first-child,
+    td:nth-child(2) {
+      text-align: left;
+    }
+
+    tfoot td {
+      font-weight: 700;
+      background: #f8fbf9;
+    }
+
+    .empty-state {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .table-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .confirm-panel {
+      margin-top: 16px;
+    }
+
+    .confirm-wrap {
+      padding: 24px;
+      border-radius: 18px;
+      border: 1px solid rgba(17, 59, 51, 0.10);
+      background: linear-gradient(180deg, #eef3ef 0%, #f7faf8 42%, #eef3ef 100%);
+      overflow: auto;
+    }
+
+    .confirm-page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 20mm 18mm 18mm;
+      background: #ffffff;
+      color: #111111;
+      box-shadow: 0 12px 28px rgba(17, 59, 51, 0.12);
+      font-family: "FangSong", "STFangsong", "SimSun", serif;
+      line-height: 2;
+      overflow: hidden;
+    }
+
+    .confirm-title {
+      margin: 0 0 20px;
+      text-align: center;
+      font-size: 23pt;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .confirm-no,
+    .confirm-line,
+    .confirm-paragraph {
+      margin: 0 0 10px;
+      font-size: 12pt;
+    }
+
+    .confirm-no {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .confirm-paragraph {
+      text-indent: 2em;
+      text-align: justify;
+      line-height: 2;
+    }
+
+    .confirm-table {
+      width: 100%;
+      margin-top: 16px;
+      border-collapse: collapse;
+      table-layout: fixed;
+      min-width: 0;
+      border: 1px solid #000000;
+    }
+
+    .confirm-table td {
+      border: 1px solid #000000;
+      vertical-align: top;
+      font-size: 12pt;
+      padding: 11px 14px;
+      text-align: left;
+      white-space: normal;
+    }
+
+    .confirm-table .merged-title {
+      padding: 12px 14px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13pt;
+      letter-spacing: 0.08em;
+    }
+
+    .confirm-detail p,
+    .confirm-other-text p,
+    .confirm-notes li {
+      margin: 0 0 10px;
+      text-align: justify;
+      text-indent: 2em;
+      line-height: 2;
+    }
+
+    .confirm-detail p:last-child,
+    .confirm-other-text p:last-child,
+    .confirm-notes li:last-child {
+      margin-bottom: 0;
+    }
+
+    .confirm-em {
+      font-weight: 700;
+    }
+
+    .confirm-sign-shell {
+      padding: 0 !important;
+    }
+
+    .confirm-sign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 330px;
+    }
+
+    .confirm-sign-pane {
+      min-height: 330px;
+      padding: 14px 14px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .confirm-sign-pane + .confirm-sign-pane {
+      border-left: 1px solid #000000;
+    }
+
+    .confirm-sign-head,
+    .confirm-sign-stamp,
+    .confirm-sign-meta p {
+      margin: 0;
+      font-size: 12pt;
+    }
+
+    .confirm-sign-stamp-space {
+      min-height: 66px;
+      flex: 1 1 auto;
+    }
+
+    .confirm-sign-stamp {
+      margin-bottom: 56px;
+    }
+
+    .confirm-sign-meta {
+      margin-top: auto;
+    }
+
+    .confirm-sign-meta p {
+      margin-bottom: 18px;
+    }
+
+    .confirm-sign-meta p:last-child {
+      margin-bottom: 0;
+    }
+
+    .confirm-other-label {
+      width: 15.6%;
+      text-align: left;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+
+    .confirm-other-text {
+      min-height: 150px;
+    }
+
+    .confirm-notes {
+      margin: 0;
+      padding-left: 1.65em;
+    }
+
+    .confirm-notes li {
+      text-indent: 0;
+      padding-left: 0.25em;
+    }
+
+    .confirm-caption {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .board-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      margin-bottom: 16px;
+    }
+
+    .import-meta {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-bottom: 14px;
+    }
+
+    .mapping-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-bottom: 14px;
+    }
+
+    .inline-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .record-toolbar {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr 220px 1fr;
+      margin-bottom: 16px;
+    }
+
+    .subpanel {
+      padding: 14px;
+      border: 1px solid rgba(17, 59, 51, 0.10);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .subpanel h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--accent-strong);
+    }
+
+    .board-table-wrap {
+      overflow: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(17, 59, 51, 0.10);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .board-table {
+      width: 100%;
+      min-width: 1200px;
+      border-collapse: collapse;
+    }
+
+    .board-table th,
+    .board-table td {
+      border: 1px solid #d6e0da;
+      padding: 10px 12px;
+      font-size: 12px;
+      text-align: left;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+
+    .board-table th {
+      background: #eff5f2;
+      color: var(--accent-strong);
+      text-align: center;
+    }
+
+    .board-table td.num {
+      text-align: right;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 86px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .status-draft {
+      background: #eef2f7;
+      color: #51606f;
+      border-color: #d4dde7;
+    }
+
+    .status-review {
+      background: #fff3df;
+      color: #8a5b10;
+      border-color: #f2ddb4;
+    }
+
+    .status-confirm {
+      background: #e9f1ff;
+      color: #315d96;
+      border-color: #c9daf4;
+    }
+
+    .status-confirmed {
+      background: #e8f6ef;
+      color: #226649;
+      border-color: #c9e7d7;
+    }
+
+    .status-invoiced {
+      background: #efeafb;
+      color: #5a4698;
+      border-color: #d8cff4;
+    }
+
+    .status-payment {
+      background: #fef3eb;
+      color: #92572f;
+      border-color: #f2d8c4;
+    }
+
+    .status-paid {
+      background: #e3f7ef;
+      color: #14633f;
+      border-color: #c2e9d5;
+    }
+
+    .status-exception {
+      background: #fff0ee;
+      color: #a43d2f;
+      border-color: #f1cec9;
+    }
+
+    .board-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1440px) {
+      .summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .metric-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .editor-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .board-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .mapping-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1180px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid rgba(17, 59, 51, 0.10);
+      }
+
+      .report-head {
+        grid-template-columns: 1fr;
+      }
+
+      .record-toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .main,
+      .sidebar {
+        padding: 16px;
+      }
+
+      .button-grid,
+      .form-grid,
+      .summary-grid,
+      .metric-strip,
+      .editor-grid,
+      .board-grid,
+      .import-meta,
+      .mapping-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .item-head {
+        flex-direction: column;
+      }
+
+      .item-actions {
+        justify-content: flex-start;
+      }
+
+      .hero h1 {
+        font-size: 24px;
+      }
+
+      .confirm-wrap {
+        padding: 10px;
+      }
+
+      .confirm-page {
+        width: 100%;
+        min-height: auto;
+        padding: 18px 14px;
+      }
+
+      .confirm-title {
+        font-size: 18pt;
+      }
+
+      .confirm-sign-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .confirm-sign-pane + .confirm-sign-pane {
+        border-left: 0;
+        border-top: 1px solid #000000;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .sidebar,
+      .editor-panel,
+      .summary-grid,
+      .report-head,
+      .panel:not(.confirm-panel) {
+        display: none !important;
+      }
+
+      .main {
+        padding: 0;
+      }
+
+      .panel,
+      .report-head {
+        box-shadow: none;
+        border: 0;
+      }
+
+      .table-wrap,
+      .confirm-wrap {
+        border: 0;
+        padding: 0;
+        overflow: visible;
+        background: #ffffff;
+      }
+
+      .confirm-page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto;
+        padding: 20mm 18mm 18mm;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="hero">
+        <p class="eyebrow">Broker Settlement Studio</p>
+        <h1>&#21048;&#21830;&#32467;&#31639;&#26680;&#31639;&#29983;&#25104;&#22120;</h1>
+        <p>Generic settlement worksheet for brokers. Each project row supports custom settlement units, deduction quota, automatic calculation, and manual overrides.</p>
+      </section>
+
+      <section class="panel">
+        <h2>&#21048;&#21830;&#35268;&#21017;&#27169;&#26495;&#24211;</h2>
+        <div class="form-grid">
+          <label class="field full">
+            <span>&#36873;&#25321;&#27169;&#26495;</span>
+            <select id="templateSelect"></select>
+          </label>
+        </div>
+        <div id="templateSummary" class="hint"></div>
+        <div class="button-grid">
+          <button id="applyTemplateBtn" class="primary" type="button">&#24212;&#29992;&#27169;&#26495;</button>
+          <button id="saveTemplateBtn" class="secondary" type="button">&#21478;&#23384;&#24403;&#21069;&#20026;&#27169;&#26495;</button>
+          <button id="updateTemplateBtn" class="secondary" type="button">&#29992;&#24403;&#21069;&#35206;&#30422;&#27169;&#26495;</button>
+          <button id="deleteTemplateBtn" class="ghost danger" type="button">&#21024;&#38500;&#33258;&#23450;&#20041;&#27169;&#26495;</button>
+          <button id="exportTemplateBtn" class="secondary" type="button">&#23548;&#20986;&#27169;&#26495; JSON</button>
+          <button id="importTemplateBtn" class="ghost" type="button">&#23548;&#20837;&#27169;&#26495; JSON</button>
+        </div>
+        <input id="templateImportInput" type="file" accept=".json,application/json" hidden />
+      </section>
+
+      <section class="panel">
+        <h2>Excel &#23548;&#20837;</h2>
+        <div class="form-grid">
+          <label class="field full">
+            <span>&#24050;&#23548;&#20837;&#24037;&#20316;&#31807;</span>
+            <input id="importWorkbookName" type="text" readonly value="" placeholder="No file loaded" />
+          </label>
+          <label class="field full">
+            <span>&#24037;&#20316;&#34920;</span>
+            <select id="importSheetSelect"></select>
+          </label>
+          <label class="field">
+            <span>&#34920;&#22836;&#25152;&#22312;&#34892;</span>
+            <input id="importHeaderRow" type="number" step="1" min="1" value="1" />
+          </label>
+          <label class="field">
+            <span>&#25968;&#25454;&#24320;&#22987;&#34892;</span>
+            <input id="importDataRow" type="number" step="1" min="2" value="2" />
+          </label>
+        </div>
+        <div class="button-grid">
+          <button id="importExcelBtn" class="primary" type="button">&#36873;&#25321; Excel</button>
+          <button id="autoMapBtn" class="secondary" type="button">&#33258;&#21160;&#35782;&#21035;&#26144;&#23556;</button>
+          <button id="applyImportBtn" class="secondary" type="button">&#24212;&#29992;&#23548;&#20837;&#32467;&#26524;</button>
+        </div>
+        <div id="importHint" class="hint"></div>
+        <input id="importExcelInput" type="file" accept=".xlsx,.xls,.csv" hidden />
+      </section>
+
+      <section class="panel">
+        <h2>&#22522;&#30784;&#20449;&#24687;</h2>
+        <div class="form-grid">
+          <label class="field full">
+            <span>&#21048;&#21830;&#21517;&#31216;</span>
+            <input id="brokerName" type="text" placeholder="Broker name" />
+          </label>
+          <label class="field">
+            <span>&#32467;&#31639;&#21608;&#26399;</span>
+            <input id="period" type="text" placeholder="2026Q2" />
+          </label>
+          <label class="field">
+            <span>&#40664;&#35748;&#32467;&#31639;&#21333;&#20301;</span>
+            <input id="defaultUnit" type="number" step="any" placeholder="100000000" />
+          </label>
+          <label class="field full">
+            <span>&#22791;&#27880;&#35828;&#26126;</span>
+            <input id="memo" type="text" placeholder="Optional note" />
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>&#30830;&#35748;&#21333;&#21442;&#25968;</h2>
+        <div class="form-grid">
+          <label class="field">
+            <span>&#32534;&#21495;</span>
+            <input id="confirmNumber" type="text" placeholder="Optional" />
+          </label>
+          <label class="field">
+            <span>&#31246;&#29575;(%)</span>
+            <input id="confirmTaxRate" type="number" step="any" placeholder="6" />
+          </label>
+          <label class="field">
+            <span>&#21512;&#21516;&#24180;&#20221;</span>
+            <input id="confirmContractYear" type="text" placeholder="2025" />
+          </label>
+          <label class="field">
+            <span>&#20057;&#26041;&#31614;&#31456;&#26085;&#26399;</span>
+            <input id="confirmPartyBDate" type="date" />
+          </label>
+          <label class="field">
+            <span>&#26381;&#21153;&#24320;&#22987;&#26085;&#26399;</span>
+            <input id="confirmServiceStart" type="date" />
+          </label>
+          <label class="field">
+            <span>&#26381;&#21153;&#32467;&#26463;&#26085;&#26399;</span>
+            <input id="confirmServiceEnd" type="date" />
+          </label>
+          <label class="field full">
+            <span>&#21512;&#21516;&#21517;&#31216;</span>
+            <input id="confirmContractName" type="text" placeholder="Contract name" />
+          </label>
+          <label class="field full">
+            <span>&#30002;&#26041;&#20840;&#31216;</span>
+            <input id="confirmPartyAFull" type="text" placeholder="Party A full legal name" />
+          </label>
+          <label class="field full">
+            <span>&#20057;&#26041;&#20840;&#31216;</span>
+            <input id="confirmPartyBFull" type="text" placeholder="Party B full legal name" />
+          </label>
+          <label class="field">
+            <span>&#30002;&#26041;&#39033;&#30446;&#36127;&#36131;&#20154;</span>
+            <input id="confirmPartyAOwner" type="text" placeholder="Optional" />
+          </label>
+          <label class="field">
+            <span>&#30002;&#26041;&#32852;&#31995;&#26041;&#24335;</span>
+            <input id="confirmPartyAContact" type="text" placeholder="Optional" />
+          </label>
+          <label class="field">
+            <span>&#30002;&#26041;&#31614;&#31456;&#26085;&#26399;</span>
+            <input id="confirmPartyADate" type="date" />
+          </label>
+          <label class="field">
+            <span>&#20057;&#26041;&#39033;&#30446;&#36127;&#36131;&#20154;</span>
+            <input id="confirmPartyBOwner" type="text" placeholder="Optional" />
+          </label>
+          <label class="field">
+            <span>&#20057;&#26041;&#32852;&#31995;&#26041;&#24335;</span>
+            <input id="confirmPartyBContact" type="text" placeholder="Optional" />
+          </label>
+          <label class="field full">
+            <span>&#20854;&#20182;&#35828;&#26126;</span>
+            <textarea id="confirmOtherNotes" placeholder="One note per line"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>&#25805;&#20316;&#21306;</h2>
+        <div class="button-grid">
+          <button id="addItemBtn" class="primary" type="button">&#26032;&#22686;&#39033;&#30446;</button>
+          <button id="applyUnitBtn" class="secondary" type="button">&#21516;&#27493;&#32467;&#31639;&#21333;&#20301;</button>
+          <button id="resetBtn" class="secondary" type="button">&#24674;&#22797;&#27993;&#21830;&#26679;&#20363;</button>
+          <button id="exportBtn" class="secondary" type="button">&#23548;&#20986; Excel</button>
+          <button id="exportConfirmBtn" class="secondary" type="button">&#23548;&#20986;&#30830;&#35748;&#21333; Word</button>
+          <button id="printConfirmBtn" class="ghost" type="button">&#25171;&#21360;&#30830;&#35748;&#21333;</button>
+          <button id="printBtn" class="ghost" type="button">&#25171;&#21360;&#20840;&#39029;</button>
+        </div>
+        <div id="statusBox" class="status"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Formula</h2>
+        <div class="hint">
+          <p>Total pending = current period volume + carryover.</p>
+          <p>Deduction used = min(total pending, deduction quota).</p>
+          <p>Remaining deduction quota = deduction quota - deduction used.</p>
+          <p>Settled volume = floor((pending - deduction used) / settlement unit) * settlement unit.</p>
+          <p>Carry forward = pending - deduction used - settled volume.</p>
+          <p>Fee = settled volume * rate. Any field in manual mode will override the automatic result.</p>
+        </div>
+      </section>
+    </aside>
+
+    <main class="main">
+      <section class="summary-grid">
+        <article class="summary-card">
+          <span>&#39033;&#30446;&#25968;&#37327;</span>
+          <strong id="sumItemCount">0</strong>
+          <em>Add or duplicate rows</em>
+        </article>
+        <article class="summary-card">
+          <span>&#24453;&#32467;&#31639;&#20132;&#26131;&#37327;&#21512;&#35745;</span>
+          <strong id="sumPending">0</strong>
+          <em>All projects</em>
+        </article>
+        <article class="summary-card">
+          <span>&#26412;&#26399;&#25269;&#25187;&#39069;&#24230;</span>
+          <strong id="sumDeductionQuota">0</strong>
+          <em>Input quota total</em>
+        </article>
+        <article class="summary-card">
+          <span>&#26412;&#26399;&#25269;&#25187;&#37327;</span>
+          <strong id="sumDeduction">0</strong>
+          <em>Deduction used</em>
+        </article>
+        <article class="summary-card">
+          <span>&#21097;&#20313;&#25269;&#25187;&#39069;&#24230;</span>
+          <strong id="sumRemaining">0</strong>
+          <em>Balance after current run</em>
+        </article>
+        <article class="summary-card">
+          <span>&#26412;&#26399;&#36153;&#29992;</span>
+          <strong id="sumFee">0</strong>
+          <em id="sumSettledHint">&#26412;&#26399;&#32467;&#31639;&#20132;&#26131;&#37327; 0</em>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Settlement Board</p>
+            <h2>&#32467;&#31639;&#29366;&#24577;&#36319;&#36394;&#30475;&#26495;</h2>
+          </div>
+          <div class="section-subtle">Current settlement records are stored locally in the browser, including snapshot, status, amount and update time.</div>
+        </div>
+        <section id="boardSummary" class="board-grid"></section>
+        <div class="record-toolbar">
+          <div class="subpanel">
+            <h3>&#24403;&#21069;&#35760;&#24405;</h3>
+            <div class="form-grid">
+              <label class="field full">
+                <span>&#35760;&#24405;&#21517;&#31216;</span>
+                <input id="recordName" type="text" placeholder="Broker + period" />
+              </label>
+              <label class="field">
+                <span>&#29366;&#24577;</span>
+                <select id="recordStatus"></select>
+              </label>
+              <label class="field">
+                <span>&#19979;&#27425;&#36319;&#36827;&#26085;</span>
+                <input id="recordNextActionDate" type="date" />
+              </label>
+              <label class="field full">
+                <span>&#36319;&#36827;&#22791;&#27880;</span>
+                <textarea id="recordNote" placeholder="Optional"></textarea>
+              </label>
+            </div>
+            <div class="inline-actions">
+              <button id="saveRecordBtn" class="primary" type="button">&#20445;&#23384;&#20026;&#26032;&#35760;&#24405;</button>
+              <button id="updateRecordBtn" class="secondary" type="button">&#26356;&#26032;&#24403;&#21069;&#35760;&#24405;</button>
+              <button id="clearRecordBtn" class="ghost" type="button">&#28165;&#31354;&#36873;&#20013;&#35760;&#24405;</button>
+            </div>
+          </div>
+          <div class="subpanel">
+            <h3>&#31579;&#36873;</h3>
+            <div class="form-grid">
+              <label class="field full">
+                <span>&#29366;&#24577;&#31579;&#36873;</span>
+                <select id="recordFilterStatus"></select>
+              </label>
+            </div>
+          </div>
+          <div class="subpanel">
+            <h3>&#35828;&#26126;</h3>
+            <div class="hint">
+              <p>&#20445;&#23384;&#35760;&#24405;&#26102;&#20250;&#21516;&#27493;&#20445;&#23384;&#24403;&#21069;&#32467;&#31639;&#21442;&#25968;&#12289;&#30830;&#35748;&#21333;&#21442;&#25968;&#21644;&#24403;&#21069;&#37329;&#39069;&#24555;&#29031;&#12290;</p>
+              <p>&#21487;&#20174;&#30475;&#26495;&#20013;&#30452;&#25509;&#21152;&#36733;&#21382;&#21490;&#35760;&#24405;&#65292;&#32487;&#32493;&#26356;&#26032;&#29366;&#24577;&#25110;&#20462;&#25913;&#32467;&#31639;&#20869;&#23481;&#12290;</p>
+            </div>
+          </div>
+        </div>
+        <div class="board-table-wrap">
+          <table class="board-table">
+            <thead>
+              <tr>
+                <th>&#35760;&#24405;&#21517;&#31216;</th>
+                <th>&#21048;&#21830;</th>
+                <th>&#32467;&#31639;&#21608;&#26399;</th>
+                <th>&#29366;&#24577;</th>
+                <th>&#26412;&#26399;&#36153;&#29992;</th>
+                <th>&#26412;&#26399;&#32467;&#31639;&#37327;</th>
+                <th>&#19979;&#27425;&#36319;&#36827;</th>
+                <th>&#26368;&#21518;&#26356;&#26032;</th>
+                <th>&#22791;&#27880;</th>
+                <th>&#25805;&#20316;</th>
+              </tr>
+            </thead>
+            <tbody id="recordTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="report-head">
+        <div class="report-block">
+          <span>&#21048;&#21830;&#21517;&#31216;</span>
+          <strong id="reportBroker">-</strong>
+        </div>
+        <div class="report-block">
+          <span>&#32467;&#31639;&#21608;&#26399;</span>
+          <strong id="reportPeriod">-</strong>
+        </div>
+        <div class="report-block">
+          <span>&#22791;&#27880;&#35828;&#26126;</span>
+          <div id="reportMemo">-</div>
+        </div>
+      </section>
+
+      <section class="panel editor-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Project Editor</p>
+            <h2>&#39033;&#30446;&#32534;&#36753;&#21306;</h2>
+          </div>
+          <div class="section-subtle">Each row can use its own settlement unit and manual override strategy.</div>
+        </div>
+        <div id="itemEditor" class="item-stack"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Settlement Preview</p>
+            <h2>&#32467;&#31639;&#39044;&#35272;&#34920;</h2>
+          </div>
+          <div class="section-subtle">The export keeps the same structure as the preview table below.</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>&#39033;&#30446;</th>
+                <th>&#32467;&#31639;&#21608;&#26399;</th>
+                <th>&#26412;&#26399;&#26032;&#22686;&#20132;&#26131;&#37327;</th>
+                <th>&#19978;&#26399;&#32467;&#36716;</th>
+                <th>&#24453;&#32467;&#31639;&#20132;&#26131;&#37327;&#21512;&#35745;</th>
+                <th>&#26412;&#26399;&#25269;&#25187;&#39069;&#24230;</th>
+                <th>&#26412;&#26399;&#25269;&#25187;&#37327;</th>
+                <th>&#21097;&#20313;&#25269;&#25187;&#39069;&#24230;</th>
+                <th>&#32467;&#31639;&#21333;&#20301;</th>
+                <th>&#26412;&#26399;&#32467;&#31639;&#20132;&#26131;&#37327;</th>
+                <th>&#19981;&#28385;&#32467;&#31639;&#21333;&#20301;&#32467;&#36716;&#33267;&#19979;&#26399;</th>
+                <th>&#26412;&#26399;&#36153;&#29575;</th>
+                <th>&#26412;&#26399;&#36153;&#29992;</th>
+              </tr>
+            </thead>
+            <tbody id="previewBody"></tbody>
+            <tfoot id="previewFoot"></tfoot>
+          </table>
+        </div>
+        <div id="tableNote" class="table-note"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Import Mapper</p>
+            <h2>Excel &#23548;&#20837;&#26144;&#23556;&#22120;</h2>
+          </div>
+          <div class="section-subtle">Map Excel columns to settlement fields, then apply the import to generate settlement rows and confirmation parameters automatically.</div>
+        </div>
+        <div class="import-meta">
+          <article class="summary-card">
+            <span>&#24037;&#20316;&#34920;</span>
+            <strong id="importSheetNameDisplay">-</strong>
+            <em>&#24403;&#21069;&#39044;&#35272;&#24037;&#20316;&#34920;</em>
+          </article>
+          <article class="summary-card">
+            <span>&#35782;&#21035;&#21040;&#30340;&#21015;</span>
+            <strong id="importColumnCount">0</strong>
+            <em>&#26469;&#33258;&#34920;&#22836;</em>
+          </article>
+          <article class="summary-card">
+            <span>&#21487;&#23548;&#20837;&#30340;&#25968;&#25454;&#34892;</span>
+            <strong id="importRowCount">0</strong>
+            <em>&#22312;&#24403;&#21069;&#24037;&#20316;&#34920;&#20013;</em>
+          </article>
+        </div>
+        <div id="importMappingGrid" class="mapping-grid"></div>
+        <div class="table-wrap">
+          <table>
+            <thead id="importPreviewHead"></thead>
+            <tbody id="importPreviewBody"></tbody>
+          </table>
+        </div>
+        <div id="importPreviewNote" class="table-note"></div>
+      </section>
+
+      <section class="panel confirm-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Confirmation Preview</p>
+            <h2>&#31639;&#27861;&#26381;&#21153;&#36153;&#29992;&#30830;&#35748;&#21333;</h2>
+          </div>
+          <div class="section-subtle">The confirmation sheet is populated from the current settlement totals and follows the desktop template structure.</div>
+        </div>
+        <div class="confirm-wrap">
+          <div id="confirmationPreview"></div>
+        </div>
+        <div id="confirmationNote" class="confirm-caption"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="xlsx.full.min.js"></script>
+  <script>
+    (function () {
+      const TEXT = {
+        title: "&#21048;&#21830;&#32467;&#31639;&#26680;&#31639;&#29983;&#25104;&#22120;",
+        brokerName: "&#21048;&#21830;&#21517;&#31216;",
+        period: "&#32467;&#31639;&#21608;&#26399;",
+        memo: "&#22791;&#27880;&#35828;&#26126;",
+        pending: "&#24453;&#32467;&#31639;&#20132;&#26131;&#37327;&#21512;&#35745;",
+        deductionQuota: "&#26412;&#26399;&#25269;&#25187;&#39069;&#24230;",
+        deduction: "&#26412;&#26399;&#25269;&#25187;&#37327;",
+        remaining: "&#21097;&#20313;&#25269;&#25187;&#39069;&#24230;",
+        settled: "&#26412;&#26399;&#32467;&#31639;&#20132;&#26131;&#37327;",
+        fee: "&#26412;&#26399;&#36153;&#29992;",
+        project: "&#39033;&#30446;",
+        projectName: "&#39033;&#30446;&#21517;&#31216;",
+        newProject: "&#26032;&#39033;&#30446;",
+        copyProject: "&#22797;&#21046;&#39033;&#30446;",
+        removeProject: "&#21024;&#38500;&#39033;&#30446;",
+        currentVolume: "&#26412;&#26399;&#26032;&#22686;&#20132;&#26131;&#37327;",
+        carryover: "&#19978;&#26399;&#32467;&#36716;",
+        settlementUnit: "&#32467;&#31639;&#21333;&#20301;",
+        rate: "&#26412;&#26399;&#36153;&#29575;",
+        pendingMode: "&#24453;&#32467;&#31639;&#21512;&#35745;&#27169;&#24335;",
+        pendingManual: "&#25163;&#21160;&#24453;&#32467;&#31639;&#20132;&#26131;&#37327;&#21512;&#35745;",
+        deductionMode: "&#26412;&#26399;&#25269;&#25187;&#37327;&#27169;&#24335;",
+        deductionManual: "&#25163;&#21160;&#26412;&#26399;&#25269;&#25187;&#37327;",
+        remainingMode: "&#21097;&#20313;&#39069;&#24230;&#27169;&#24335;",
+        remainingManual: "&#25163;&#21160;&#21097;&#20313;&#25269;&#25187;&#39069;&#24230;",
+        settledMode: "&#26412;&#26399;&#32467;&#31639;&#37327;&#27169;&#24335;",
+        settledManual: "&#25163;&#21160;&#26412;&#26399;&#32467;&#31639;&#20132;&#26131;&#37327;",
+        carryMode: "&#32467;&#36716;&#33267;&#19979;&#26399;&#27169;&#24335;",
+        carryManual: "&#25163;&#21160;&#32467;&#36716;&#33267;&#19979;&#26399;",
+        carryForwardLabel: "&#19981;&#28385;&#32467;&#31639;&#21333;&#20301;&#32467;&#36716;&#33267;&#19979;&#26399;",
+        feeMode: "&#26412;&#26399;&#36153;&#29992;&#27169;&#24335;",
+        feeManual: "&#25163;&#21160;&#26412;&#26399;&#36153;&#29992;",
+        auto: "&#33258;&#21160;&#35745;&#31639;",
+        manual: "&#25163;&#21160;&#24405;&#20837;",
+        total: "&#21512;&#35745;",
+        noBroker: "&#26410;&#22635;&#20889;&#21048;&#21830;&#21517;&#31216;",
+        noPeriod: "&#26410;&#22635;&#20889;&#32467;&#31639;&#21608;&#26399;",
+        noMemo: "&#21487;&#22312;&#24038;&#20391;&#34917;&#20805;&#32467;&#31639;&#21475;&#24452;&#25110;&#35828;&#26126;&#12290;",
+        noProjects: "&#24403;&#21069;&#27809;&#26377;&#39033;&#30446;&#65292;&#35831;&#20808;&#26032;&#22686;&#39033;&#30446;&#12290;",
+        healthy: "&#24403;&#21069;&#39033;&#30446;&#35745;&#31639;&#20851;&#31995;&#27491;&#24120;&#12290;",
+        warnPrefix: "&#26657;&#39564;&#25552;&#37266;&#65306;",
+        statusReady: "&#39029;&#38754;&#24050;&#23601;&#32490;&#65292;&#21487;&#30452;&#25509;&#20462;&#25913;&#21442;&#25968;&#24182;&#23548;&#20986;&#12290;",
+        statusAdd: "&#24050;&#26032;&#22686;&#39033;&#30446;&#65292;&#35831;&#34917;&#20805;&#21442;&#25968;&#12290;",
+        statusSync: "&#40664;&#35748;&#32467;&#31639;&#21333;&#20301;&#24050;&#21516;&#27493;&#21040;&#20840;&#37096;&#39033;&#30446;&#12290;",
+        statusReset: "&#24050;&#24674;&#22797;&#27993;&#21830;&#26679;&#20363;&#65292;&#20320;&#21487;&#20197;&#32487;&#32493;&#35206;&#30422;&#20026;&#20854;&#20182;&#21048;&#21830;&#12290;",
+        statusCopy: "&#24050;&#22797;&#21046;&#39033;&#30446;&#12290;",
+        statusKeepOne: "&#33267;&#23569;&#20445;&#30041;&#19968;&#20010;&#39033;&#30446;&#65292;&#24050;&#37325;&#32622;&#20026;&#31354;&#30333;&#39033;&#30446;&#12290;",
+        statusRemoved: "&#39033;&#30446;&#24050;&#21024;&#38500;&#12290;",
+        statusWarnPrefix: "&#24403;&#21069;&#26377;&#32;",
+        statusWarnSuffix: "&#32;&#26465;&#26657;&#39564;&#25552;&#37266;&#65292;&#35831;&#22312;&#23548;&#20986;&#21069;&#26680;&#23545;&#25163;&#21160;&#35206;&#30422;&#39033;&#12290;",
+        statusOkay: "&#35745;&#31639;&#32467;&#26524;&#24050;&#26356;&#26032;&#65292;&#21487;&#30452;&#25509;&#23548;&#20986;&#32;&#69;&#120;&#99;&#101;&#108;&#12290;",
+        noteWarnPrefix: "&#34920;&#26684;&#24050;&#36755;&#20986;&#25163;&#21160;&#35206;&#30422;&#21518;&#30340;&#32467;&#26524;&#12290;&#24403;&#21069;&#20849;&#26377;&#32;",
+        noteWarnSuffix: "&#32;&#26465;&#26657;&#39564;&#25552;&#37266;&#65292;&#35831;&#37325;&#28857;&#26816;&#26597;&#25163;&#21160;&#27169;&#24335;&#39033;&#30446;&#12290;",
+        noteOkay: "&#34920;&#26684;&#24050;&#25353;&#24403;&#21069;&#21442;&#25968;&#23454;&#26102;&#26356;&#26032;&#65292;&#24453;&#32467;&#31639;&#20132;&#26131;&#37327;&#21512;&#35745;&#12289;&#26412;&#26399;&#25269;&#25187;&#39069;&#24230;&#12289;&#21097;&#20313;&#25269;&#25187;&#39069;&#24230;&#31561;&#21442;&#25968;&#22343;&#24050;&#32435;&#20837;&#36755;&#20986;&#12290;",
+        exportPrefix: "&#69;&#120;&#99;&#101;&#108;&#32;&#24050;&#23548;&#20986;&#65306;",
+        reportTitle: "&#21048;&#21830;&#32467;&#31639;&#26680;&#31639;&#34920;",
+        notFilled: "&#26410;&#22635;&#20889;",
+        noneText: "&#26080;",
+        copySuffix: "&#21103;&#26412;",
+        unnamed: "&#26410;&#21629;&#21517;&#39033;&#30446;",
+        warnPendingMismatch: "&#25163;&#21160;&#24453;&#32467;&#31639;&#21512;&#35745;&#19982;&#26412;&#26399;&#26032;&#22686;&#43;&#19978;&#26399;&#32467;&#36716;&#19981;&#19968;&#33268;",
+        warnDeductionOverPending: "&#26412;&#26399;&#25269;&#25187;&#37327;&#22823;&#20110;&#24453;&#32467;&#31639;&#20132;&#26131;&#37327;&#21512;&#35745;",
+        warnDeductionOverQuota: "&#26412;&#26399;&#25269;&#25187;&#37327;&#22823;&#20110;&#26412;&#26399;&#25269;&#25187;&#39069;&#24230;",
+        warnRemainingMismatch: "&#25163;&#21160;&#21097;&#20313;&#25269;&#25187;&#39069;&#24230;&#19982;&#33258;&#21160;&#24046;&#39069;&#19981;&#19968;&#33268;",
+        warnSettledOverAvailable: "&#26412;&#26399;&#32467;&#31639;&#20132;&#26131;&#37327;&#22823;&#20110;&#21487;&#32467;&#31639;&#37327;",
+        warnCarryMismatch: "&#25163;&#21160;&#32467;&#36716;&#33267;&#19979;&#26399;&#19982;&#33258;&#21160;&#24046;&#39069;&#19981;&#19968;&#33268;",
+        warnFeeMismatch: "&#25163;&#21160;&#26412;&#26399;&#36153;&#29992;&#19982;&#32467;&#31639;&#37327;&#20056;&#36153;&#29575;&#19981;&#19968;&#33268;",
+        sampleBroker: "&#27993;&#21830;&#35777;&#21048;",
+        sampleProject: "&#38750;&#20984;&#20027;&#21160;&#25191;&#34892;&#31639;&#27861;",
+        sampleMemo: "&#40664;&#35748;&#26679;&#20363;&#26469;&#28304;&#20110;&#27993;&#21830;&#32;&#50;&#48;&#50;&#53;&#32;&#24180;&#32;&#81;&#52;&#32;&#32467;&#31639;&#36923;&#36753;&#65292;&#21487;&#30452;&#25509;&#35206;&#30422;&#20026;&#20219;&#24847;&#21048;&#21830;&#21442;&#25968;&#12290;",
+        contractSuffix: "&#38750;&#20984;&#26234;&#33021;&#20132;&#26131;&#31995;&#32479;&#31639;&#27861;&#25480;&#26435;&#35768;&#21487;&#21512;&#21516;",
+        samplePartyAFull: "&#27993;&#21830;&#35777;&#21048;&#32929;&#20221;&#26377;&#38480;&#20844;&#21496;",
+        samplePartyBFull: "&#19978;&#28023;&#38750;&#20984;&#26234;&#33021;&#31185;&#25216;&#26377;&#38480;&#20844;&#21496;",
+        sampleContractName: "&#27993;&#21830;&#35777;&#21048;&#32929;&#20221;&#26377;&#38480;&#20844;&#21496;&#38750;&#20984;&#26234;&#33021;&#20132;&#26131;&#31995;&#32479;&#31639;&#27861;&#25480;&#26435;&#35768;&#21487;&#21512;&#21516;",
+        statusConfirmExport: "&#30830;&#35748;&#21333;&#24050;&#23548;&#20986;&#65306;",
+        confirmAutoNote: "&#30830;&#35748;&#21333;&#30340;&#21547;&#31246;&#24635;&#37329;&#39069;&#12289;&#26410;&#31246;&#37329;&#39069;&#12289;&#31246;&#39069;&#21450;&#20998;&#39033;&#37329;&#39069;&#22343;&#30001;&#24403;&#21069;&#32467;&#31639;&#32467;&#26524;&#33258;&#21160;&#29983;&#25104;&#12290;",
+        templateGeneralName: "&#36890;&#29992;&#32467;&#31639;&#27169;&#26495;",
+        templateGeneralDesc: "&#36866;&#29992;&#20110;&#26032;&#21048;&#21830;&#25110;&#26032;&#39033;&#30446;&#24314;&#26723;&#12290;&#20445;&#30041;&#32467;&#31639;&#32467;&#26500;&#65292;&#19981;&#39044;&#32622;&#26412;&#26399;&#19994;&#21153;&#37327;&#12290;",
+        templateZheshangName: "&#27993;&#21830; Q4 &#26679;&#20363;&#27169;&#26495;",
+        templateZheshangDesc: "&#21253;&#21547;&#27993;&#21830;&#20027;&#21160;&#31639;&#27861; + T0 &#21475;&#24452;&#31034;&#20363;&#65292;&#21487;&#29992;&#20110;&#24555;&#36895;&#22797;&#21046;&#21516;&#31867;&#32467;&#31639;&#35268;&#21017;&#12290;",
+        templateBuiltIn: "&#20869;&#32622;&#27169;&#26495;",
+        templateCustom: "&#33258;&#23450;&#20041;&#27169;&#26495;",
+        templateType: "&#27169;&#26495;&#31867;&#22411;",
+        templateBroker: "&#40664;&#35748;&#21048;&#21830;",
+        templateItemCount: "&#39033;&#30446;&#26465;&#25968;",
+        templateDefaultUnit: "&#40664;&#35748;&#32467;&#31639;&#21333;&#20301;",
+        templateRuleHint: "&#21478;&#23384;&#35268;&#21017;&#27169;&#26495;&#26102;&#65292;&#31995;&#32479;&#20250;&#33258;&#21160;&#28165;&#31354;&#32467;&#31639;&#21608;&#26399;&#21644;&#20132;&#26131;&#37327;&#31561;&#24403;&#26399;&#25968;&#20540;&#65292;&#20445;&#30041;&#39033;&#30446;&#32467;&#26500;&#12289;&#36153;&#29575;&#12289;&#21333;&#20301;&#21450;&#30830;&#35748;&#21333;&#21475;&#24452;&#12290;",
+        templateApplyStatus: "&#24050;&#24212;&#29992;&#27169;&#26495;&#65306;",
+        templateSaveStatus: "&#24050;&#20445;&#23384;&#33258;&#23450;&#20041;&#27169;&#26495;&#65306;",
+        templateUpdateStatus: "&#24050;&#29992;&#24403;&#21069;&#35206;&#30422;&#27169;&#26495;&#65306;",
+        templateDeleteStatus: "&#24050;&#21024;&#38500;&#33258;&#23450;&#20041;&#27169;&#26495;&#65306;",
+        templateExportStatus: "&#27169;&#26495;&#24050;&#23548;&#20986;&#65306;",
+        templateImportStatus: "&#27169;&#26495;&#24050;&#23548;&#20837;&#65306;",
+        templateNeedCustom: "&#35831;&#20808;&#36873;&#25321;&#33258;&#23450;&#20041;&#27169;&#26495;&#20877;&#25191;&#34892;&#35206;&#30422;&#25110;&#21024;&#38500;&#12290;",
+        templateImportFailed: "&#27169;&#26495; JSON &#35299;&#26512;&#22833;&#36133;&#65292;&#35831;&#26816;&#26597;&#25991;&#20214;&#26684;&#24335;&#12290;",
+        templateNamePrompt: "&#35831;&#36755;&#20837;&#26032;&#27169;&#26495;&#21517;&#31216;",
+        templateNameFallback: "&#26032;&#21048;&#21830;&#27169;&#26495;",
+        templateUpdateConfirm: "&#30830;&#23450;&#29992;&#24403;&#21069;&#39029;&#38754;&#35268;&#21017;&#35206;&#30422;&#25152;&#36873;&#33258;&#23450;&#20041;&#27169;&#26495;&#21527;&#65311;",
+        templateDeleteConfirm: "&#30830;&#23450;&#21024;&#38500;&#25152;&#36873;&#33258;&#23450;&#20041;&#27169;&#26495;&#21527;&#65311;",
+        templateInvalid: "&#26410;&#25214;&#21040;&#21487;&#29992;&#27169;&#26495;&#12290;",
+        templateImportLabel: "&#23548;&#20837;&#27169;&#26495;",
+        templateExportFileSuffix: "template.json"
+      };
+
+      function decodeEntity(value) {
+        const node = document.createElement("textarea");
+        node.innerHTML = value;
+        return node.value;
+      }
+
+      function text(key) {
+        return decodeEntity(TEXT[key] || "");
+      }
+
+      let idSeed = 0;
+
+      const sampleConfig = {
+        brokerName: text("sampleBroker"),
+        period: "2025Q4",
+        defaultUnit: 100000000,
+        memo: text("sampleMemo"),
+        items: [
+          {
+            name: text("sampleProject"),
+            current: 3501312042.73,
+            carryover: 49894104.9449997,
+            deductionQuota: 0,
+            settlementUnit: 100000000,
+            rate: 0.00004
+          },
+          {
+            name: "T0",
+            current: 3305,
+            carryover: 0,
+            deductionQuota: 200000000,
+            settlementUnit: 100000000,
+            rate: 0.00012
+          }
+        ],
+        confirmation: {
+          number: "",
+          taxRate: 6,
+          contractYear: "2025",
+          serviceStart: "2025-10-01",
+          serviceEnd: "2025-12-31",
+          contractName: text("sampleContractName"),
+          partyAFull: text("samplePartyAFull"),
+          partyBFull: text("samplePartyBFull"),
+          partyAOwner: "",
+          partyAContact: "",
+          partyADate: "",
+          partyBOwner: "",
+          partyBContact: "",
+          partyBDate: "2026-01-08",
+          otherNotes: "1. \u786e\u8ba4\u5355\u662f\u7b97\u6cd5\u670d\u52a1\u5408\u540c\u5728\u5e94\u4ed8\u8d39\u7528\u4e0a\u7684\u786e\u8ba4\uff0c\u5176\u4ed6\u4e8b\u9879\u4ee5\u5408\u540c\u4e3a\u51c6\u3002\n2. \u672c\u786e\u8ba4\u5355\u4e00\u5f0f\u8d30\u4efd\uff0c\u81ea\u7532\u4e59\u53cc\u65b9\u76d6\u7ae0\u540e\u751f\u6548\uff1b\u7532\u4e59\u53cc\u65b9\u5404\u6267\u58f9\u4efd\uff0c\u6bcf\u4efd\u5177\u6709\u540c\u7b49\u6cd5\u5f8b\u6548\u529b\u3002"
+        }
+      };
+
+      const genericTemplateConfig = {
+        brokerName: "",
+        period: "",
+        defaultUnit: 100000000,
+        memo: "",
+        items: [
+          {
+            name: "\u4e3b\u52a8\u6267\u884c\u7b97\u6cd5",
+            current: 0,
+            carryover: 0,
+            deductionQuota: 0,
+            settlementUnit: 100000000,
+            rate: 0.00004
+          }
+        ],
+        confirmation: {
+          number: "",
+          taxRate: 6,
+          contractYear: "",
+          serviceStart: "",
+          serviceEnd: "",
+          contractName: "",
+          partyAFull: "",
+          partyBFull: text("samplePartyBFull"),
+          partyAOwner: "",
+          partyAContact: "",
+          partyADate: "",
+          partyBOwner: "",
+          partyBContact: "",
+          partyBDate: "",
+          otherNotes: "1. \u786e\u8ba4\u5355\u662f\u7b97\u6cd5\u670d\u52a1\u5408\u540c\u5728\u5e94\u4ed8\u8d39\u7528\u4e0a\u7684\u786e\u8ba4\uff0c\u5176\u4ed6\u4e8b\u9879\u4ee5\u5408\u540c\u4e3a\u51c6\u3002\n2. \u672c\u786e\u8ba4\u5355\u4e00\u5f0f\u8d30\u4efd\uff0c\u81ea\u7532\u4e59\u53cc\u65b9\u76d6\u7ae0\u540e\u751f\u6548\uff1b\u7532\u4e59\u53cc\u65b9\u5404\u6267\u58f9\u4efd\uff0c\u6bcf\u4efd\u5177\u6709\u540c\u7b49\u6cd5\u5f8b\u6548\u529b\u3002"
+        }
+      };
+
+      const TEMPLATE_STORAGE_KEY = "brokerSettlementCustomTemplatesV1";
+      const RECORD_STORAGE_KEY = "brokerSettlementRecordsV1";
+      const STATUS_OPTIONS = [
+        { id: "draft", label: "\u8349\u7a3f", className: "status-draft" },
+        { id: "review", label: "\u5f85\u590d\u6838", className: "status-review" },
+        { id: "confirm", label: "\u5f85\u53d1\u9001\u786e\u8ba4\u5355", className: "status-confirm" },
+        { id: "confirmed", label: "\u5df2\u786e\u8ba4", className: "status-confirmed" },
+        { id: "invoiced", label: "\u5df2\u5f00\u7968", className: "status-invoiced" },
+        { id: "payment", label: "\u5f85\u56de\u6b3e", className: "status-payment" },
+        { id: "paid", label: "\u5df2\u4ed8\u6b3e", className: "status-paid" },
+        { id: "exception", label: "\u5f02\u5e38", className: "status-exception" }
+      ];
+      const IMPORT_FIELD_DEFS = [
+        { key: "projectName", label: "\u9879\u76ee\u540d\u79f0", scope: "row", target: "name", type: "text" },
+        { key: "current", label: "\u672c\u671f\u65b0\u589e\u4ea4\u6613\u91cf", scope: "row", target: "current", type: "number" },
+        { key: "carryover", label: "\u4e0a\u671f\u7ed3\u8f6c", scope: "row", target: "carryover", type: "number" },
+        { key: "pending", label: "\u5f85\u7ed3\u7b97\u4ea4\u6613\u91cf\u5408\u8ba1", scope: "row", target: "pendingManual", type: "number", modeTarget: "pendingMode", modeValue: "manual" },
+        { key: "deductionQuota", label: "\u672c\u671f\u62b5\u6263\u989d\u5ea6", scope: "row", target: "deductionQuota", type: "number" },
+        { key: "deduction", label: "\u672c\u671f\u62b5\u6263\u91cf", scope: "row", target: "deductionManual", type: "number", modeTarget: "deductionMode", modeValue: "manual" },
+        { key: "remaining", label: "\u5269\u4f59\u62b5\u6263\u989d\u5ea6", scope: "row", target: "remainingManual", type: "number", modeTarget: "remainingMode", modeValue: "manual" },
+        { key: "settlementUnit", label: "\u7ed3\u7b97\u5355\u4f4d", scope: "row", target: "settlementUnit", type: "number" },
+        { key: "settled", label: "\u672c\u671f\u7ed3\u7b97\u4ea4\u6613\u91cf", scope: "row", target: "settledManual", type: "number", modeTarget: "settledMode", modeValue: "manual" },
+        { key: "carryForward", label: "\u7ed3\u8f6c\u81f3\u4e0b\u671f", scope: "row", target: "carryManual", type: "number", modeTarget: "carryMode", modeValue: "manual" },
+        { key: "rate", label: "\u672c\u671f\u8d39\u7387", scope: "row", target: "rate", type: "number" },
+        { key: "fee", label: "\u672c\u671f\u8d39\u7528", scope: "row", target: "feeManual", type: "number", modeTarget: "feeMode", modeValue: "manual" },
+        { key: "brokerName", label: "\u5238\u5546\u540d\u79f0", scope: "base", target: "brokerName", type: "text" },
+        { key: "period", label: "\u7ed3\u7b97\u5468\u671f", scope: "base", target: "period", type: "text" },
+        { key: "defaultUnit", label: "\u9ed8\u8ba4\u7ed3\u7b97\u5355\u4f4d", scope: "base", target: "defaultUnit", type: "number" },
+        { key: "memo", label: "\u5907\u6ce8\u8bf4\u660e", scope: "base", target: "memo", type: "text" },
+        { key: "confirmNumber", label: "\u786e\u8ba4\u5355\u7f16\u53f7", scope: "confirm", target: "number", type: "text" },
+        { key: "taxRate", label: "\u7a0e\u7387(%)", scope: "confirm", target: "taxRate", type: "number" },
+        { key: "contractYear", label: "\u5408\u540c\u5e74\u4efd", scope: "confirm", target: "contractYear", type: "text" },
+        { key: "serviceStart", label: "\u670d\u52a1\u5f00\u59cb\u65e5\u671f", scope: "confirm", target: "serviceStart", type: "date" },
+        { key: "serviceEnd", label: "\u670d\u52a1\u7ed3\u675f\u65e5\u671f", scope: "confirm", target: "serviceEnd", type: "date" },
+        { key: "contractName", label: "\u5408\u540c\u540d\u79f0", scope: "confirm", target: "contractName", type: "text" },
+        { key: "partyAFull", label: "\u7532\u65b9\u5168\u79f0", scope: "confirm", target: "partyAFull", type: "text" },
+        { key: "partyBFull", label: "\u4e59\u65b9\u5168\u79f0", scope: "confirm", target: "partyBFull", type: "text" },
+        { key: "partyAOwner", label: "\u7532\u65b9\u7b7e\u7f72\u4eba", scope: "confirm", target: "partyAOwner", type: "text" },
+        { key: "partyAContact", label: "\u7532\u65b9\u8054\u7cfb\u65b9\u5f0f", scope: "confirm", target: "partyAContact", type: "text" },
+        { key: "partyADate", label: "\u7532\u65b9\u7b7e\u7f72\u65e5\u671f", scope: "confirm", target: "partyADate", type: "date" },
+        { key: "partyBOwner", label: "\u4e59\u65b9\u7b7e\u7f72\u4eba", scope: "confirm", target: "partyBOwner", type: "text" },
+        { key: "partyBContact", label: "\u4e59\u65b9\u8054\u7cfb\u65b9\u5f0f", scope: "confirm", target: "partyBContact", type: "text" },
+        { key: "partyBDate", label: "\u4e59\u65b9\u7b7e\u7f72\u65e5\u671f", scope: "confirm", target: "partyBDate", type: "date" },
+        { key: "otherNotes", label: "\u5176\u4ed6\u8bf4\u660e", scope: "confirm", target: "otherNotes", type: "text" }
+      ];
+      const builtInTemplates = [
+        {
+          id: "builtin_generic",
+          name: text("templateGeneralName"),
+          description: text("templateGeneralDesc"),
+          builtIn: true,
+          config: genericTemplateConfig
+        },
+        {
+          id: "builtin_zheshang",
+          name: text("templateZheshangName"),
+          description: text("templateZheshangDesc"),
+          builtIn: true,
+          config: sampleConfig
+        }
+      ];
+
+      let state = cloneConfig(sampleConfig);
+      let lastCalculated = [];
+      let customTemplates = [];
+      let selectedTemplateId = "builtin_zheshang";
+      let settlementRecords = [];
+      let activeRecordId = "";
+      let importWorkbook = null;
+      let importSheetRows = [];
+      let importSheetRowsRaw = [];
+      let importMapping = {};
+
+      const els = {};
+
+      document.addEventListener("DOMContentLoaded", init);
+
+      function init() {
+        els.templateSelect = document.getElementById("templateSelect");
+        els.templateSummary = document.getElementById("templateSummary");
+        els.templateImportInput = document.getElementById("templateImportInput");
+        els.importWorkbookName = document.getElementById("importWorkbookName");
+        els.importSheetSelect = document.getElementById("importSheetSelect");
+        els.importHeaderRow = document.getElementById("importHeaderRow");
+        els.importDataRow = document.getElementById("importDataRow");
+        els.importHint = document.getElementById("importHint");
+        els.importExcelInput = document.getElementById("importExcelInput");
+        els.brokerName = document.getElementById("brokerName");
+        els.period = document.getElementById("period");
+        els.defaultUnit = document.getElementById("defaultUnit");
+        els.memo = document.getElementById("memo");
+        els.confirmNumber = document.getElementById("confirmNumber");
+        els.confirmTaxRate = document.getElementById("confirmTaxRate");
+        els.confirmContractYear = document.getElementById("confirmContractYear");
+        els.confirmServiceStart = document.getElementById("confirmServiceStart");
+        els.confirmServiceEnd = document.getElementById("confirmServiceEnd");
+        els.confirmContractName = document.getElementById("confirmContractName");
+        els.confirmPartyAFull = document.getElementById("confirmPartyAFull");
+        els.confirmPartyBFull = document.getElementById("confirmPartyBFull");
+        els.confirmPartyAOwner = document.getElementById("confirmPartyAOwner");
+        els.confirmPartyAContact = document.getElementById("confirmPartyAContact");
+        els.confirmPartyADate = document.getElementById("confirmPartyADate");
+        els.confirmPartyBOwner = document.getElementById("confirmPartyBOwner");
+        els.confirmPartyBContact = document.getElementById("confirmPartyBContact");
+        els.confirmPartyBDate = document.getElementById("confirmPartyBDate");
+        els.confirmOtherNotes = document.getElementById("confirmOtherNotes");
+        els.itemEditor = document.getElementById("itemEditor");
+        els.previewBody = document.getElementById("previewBody");
+        els.previewFoot = document.getElementById("previewFoot");
+        els.tableNote = document.getElementById("tableNote");
+        els.boardSummary = document.getElementById("boardSummary");
+        els.recordName = document.getElementById("recordName");
+        els.recordStatus = document.getElementById("recordStatus");
+        els.recordNextActionDate = document.getElementById("recordNextActionDate");
+        els.recordNote = document.getElementById("recordNote");
+        els.recordFilterStatus = document.getElementById("recordFilterStatus");
+        els.recordTableBody = document.getElementById("recordTableBody");
+        els.importSheetNameDisplay = document.getElementById("importSheetNameDisplay");
+        els.importColumnCount = document.getElementById("importColumnCount");
+        els.importRowCount = document.getElementById("importRowCount");
+        els.importMappingGrid = document.getElementById("importMappingGrid");
+        els.importPreviewHead = document.getElementById("importPreviewHead");
+        els.importPreviewBody = document.getElementById("importPreviewBody");
+        els.importPreviewNote = document.getElementById("importPreviewNote");
+        els.confirmationPreview = document.getElementById("confirmationPreview");
+        els.confirmationNote = document.getElementById("confirmationNote");
+        els.statusBox = document.getElementById("statusBox");
+        els.reportBroker = document.getElementById("reportBroker");
+        els.reportPeriod = document.getElementById("reportPeriod");
+        els.reportMemo = document.getElementById("reportMemo");
+        els.sumItemCount = document.getElementById("sumItemCount");
+        els.sumPending = document.getElementById("sumPending");
+        els.sumDeductionQuota = document.getElementById("sumDeductionQuota");
+        els.sumDeduction = document.getElementById("sumDeduction");
+        els.sumRemaining = document.getElementById("sumRemaining");
+        els.sumFee = document.getElementById("sumFee");
+        els.sumSettledHint = document.getElementById("sumSettledHint");
+
+        customTemplates = loadCustomTemplates();
+        settlementRecords = loadSettlementRecords();
+        bindBaseEvents();
+        bindConfirmationEvents();
+        bindEditorEvents();
+        bindBoardEvents();
+        bindImportEvents();
+        syncBaseInputs();
+        syncConfirmationInputs();
+        renderStatusSelects();
+        resetRecordEditor();
+        renderTemplateLibrary();
+        renderBoard();
+        resetImportState();
+        renderEditors();
+        refreshOutputs();
+        setStatus(text("statusReady"), "ok");
+      }
+
+      function bindBaseEvents() {
+        els.templateSelect.addEventListener("change", function () {
+          selectedTemplateId = els.templateSelect.value;
+          renderTemplateLibrary();
+        });
+
+        document.getElementById("applyTemplateBtn").addEventListener("click", applySelectedTemplate);
+        document.getElementById("saveTemplateBtn").addEventListener("click", saveCurrentAsTemplate);
+        document.getElementById("updateTemplateBtn").addEventListener("click", updateSelectedTemplate);
+        document.getElementById("deleteTemplateBtn").addEventListener("click", deleteSelectedTemplate);
+        document.getElementById("exportTemplateBtn").addEventListener("click", exportSelectedTemplate);
+        document.getElementById("importTemplateBtn").addEventListener("click", function () {
+          els.templateImportInput.click();
+        });
+        els.templateImportInput.addEventListener("change", importTemplateFromFile);
+
+        els.brokerName.addEventListener("input", function () {
+          const previousBroker = state.brokerName;
+          state.brokerName = els.brokerName.value;
+          syncBrokerToConfirmation(previousBroker, state.brokerName);
+          syncConfirmationInputs();
+          refreshOutputs();
+        });
+
+        els.period.addEventListener("input", function () {
+          state.period = els.period.value;
+          refreshOutputs();
+        });
+
+        els.defaultUnit.addEventListener("input", function () {
+          state.defaultUnit = toNumber(els.defaultUnit.value);
+          refreshOutputs();
+        });
+
+        els.memo.addEventListener("input", function () {
+          state.memo = els.memo.value;
+          refreshOutputs();
+        });
+
+        document.getElementById("addItemBtn").addEventListener("click", function () {
+          state.items.push(createItem({ settlementUnit: state.defaultUnit || 100000000 }));
+          renderEditors();
+          refreshOutputs();
+          setStatus(text("statusAdd"), "ok");
+        });
+
+        document.getElementById("applyUnitBtn").addEventListener("click", function () {
+          const unit = state.defaultUnit || 0;
+          state.items.forEach(function (item) {
+            item.settlementUnit = unit;
+          });
+          renderEditors();
+          refreshOutputs();
+          setStatus(text("statusSync"), "ok");
+        });
+
+        document.getElementById("resetBtn").addEventListener("click", function () {
+          state = cloneConfig(sampleConfig);
+          selectedTemplateId = "builtin_zheshang";
+          activeRecordId = "";
+          syncBaseInputs();
+          syncConfirmationInputs();
+          resetRecordEditor();
+          renderTemplateLibrary();
+          renderBoard();
+          renderEditors();
+          refreshOutputs();
+          setStatus(text("statusReset"), "ok");
+        });
+
+        document.getElementById("exportBtn").addEventListener("click", exportExcel);
+        document.getElementById("exportConfirmBtn").addEventListener("click", exportConfirmationDoc);
+        document.getElementById("printConfirmBtn").addEventListener("click", printConfirmation);
+        document.getElementById("printBtn").addEventListener("click", function () {
+          window.print();
+        });
+      }
+
+      function renderTemplateLibrary() {
+        const templates = getAllTemplates();
+
+        if (!templates.length) {
+          selectedTemplateId = "";
+          els.templateSelect.innerHTML = "";
+          els.templateSummary.innerHTML = "<p>" + TEXT.templateInvalid + "</p>";
+          return;
+        }
+
+        if (!findTemplateById(selectedTemplateId)) {
+          selectedTemplateId = templates[0].id;
+        }
+
+        els.templateSelect.innerHTML = templates.map(function (template) {
+          const typeLabel = template.builtIn ? text("templateBuiltIn") : text("templateCustom");
+          return '<option value="' + escapeAttr(template.id) + '">' + escapeHtml(template.name + " [" + typeLabel + "]") + "</option>";
+        }).join("");
+
+        els.templateSelect.value = selectedTemplateId;
+
+        const selectedTemplate = findTemplateById(selectedTemplateId);
+        els.templateSummary.innerHTML = selectedTemplate ? buildTemplateSummaryHtml(selectedTemplate) : "<p>" + TEXT.templateInvalid + "</p>";
+      }
+
+      function getAllTemplates() {
+        return builtInTemplates.concat(customTemplates);
+      }
+
+      function findTemplateById(templateId) {
+        return getAllTemplates().find(function (template) {
+          return template.id === templateId;
+        }) || null;
+      }
+
+      function applySelectedTemplate() {
+        const selectedTemplate = findTemplateById(selectedTemplateId);
+        if (!selectedTemplate) {
+          setStatus(text("templateInvalid"), "warn");
+          return;
+        }
+
+        state = cloneConfig(selectedTemplate.config);
+        activeRecordId = "";
+        syncBaseInputs();
+        syncConfirmationInputs();
+        resetRecordEditor();
+        renderBoard();
+        renderEditors();
+        refreshOutputs();
+        setStatus(text("templateApplyStatus") + selectedTemplate.name, "ok");
+      }
+
+      function saveCurrentAsTemplate() {
+        const fallbackName = state.brokerName || text("templateNameFallback");
+        const templateName = window.prompt(text("templateNamePrompt"), fallbackName);
+        if (!templateName) {
+          return;
+        }
+        const normalizedName = templateName.trim() || fallbackName;
+
+        const record = {
+          id: createCustomTemplateId(),
+          name: normalizedName,
+          description: buildAutoTemplateDescription(state),
+          builtIn: false,
+          config: serializeConfig(state, true)
+        };
+
+        customTemplates.push(record);
+        persistCustomTemplates();
+        selectedTemplateId = record.id;
+        renderTemplateLibrary();
+        setStatus(text("templateSaveStatus") + record.name, "ok");
+      }
+
+      function updateSelectedTemplate() {
+        const selectedTemplate = findTemplateById(selectedTemplateId);
+        if (!selectedTemplate || selectedTemplate.builtIn) {
+          setStatus(text("templateNeedCustom"), "warn");
+          return;
+        }
+
+        if (!window.confirm(text("templateUpdateConfirm"))) {
+          return;
+        }
+
+        customTemplates = customTemplates.map(function (template) {
+          if (template.id !== selectedTemplate.id) {
+            return template;
+          }
+          return {
+            id: template.id,
+            name: template.name,
+            description: buildAutoTemplateDescription(state),
+            builtIn: false,
+            config: serializeConfig(state, true)
+          };
+        });
+
+        persistCustomTemplates();
+        renderTemplateLibrary();
+        setStatus(text("templateUpdateStatus") + selectedTemplate.name, "ok");
+      }
+
+      function deleteSelectedTemplate() {
+        const selectedTemplate = findTemplateById(selectedTemplateId);
+        if (!selectedTemplate || selectedTemplate.builtIn) {
+          setStatus(text("templateNeedCustom"), "warn");
+          return;
+        }
+
+        if (!window.confirm(text("templateDeleteConfirm"))) {
+          return;
+        }
+
+        customTemplates = customTemplates.filter(function (template) {
+          return template.id !== selectedTemplate.id;
+        });
+        persistCustomTemplates();
+        selectedTemplateId = "builtin_zheshang";
+        renderTemplateLibrary();
+        setStatus(text("templateDeleteStatus") + selectedTemplate.name, "ok");
+      }
+
+      function exportSelectedTemplate() {
+        const selectedTemplate = findTemplateById(selectedTemplateId);
+        if (!selectedTemplate) {
+          setStatus(text("templateInvalid"), "warn");
+          return;
+        }
+
+        const payload = {
+          version: 1,
+          id: selectedTemplate.id,
+          name: selectedTemplate.name,
+          description: selectedTemplate.description,
+          builtIn: false,
+          config: serializeConfig(selectedTemplate.config, false)
+        };
+        const fileName = [
+          sanitizeFileName(selectedTemplate.name || text("templateGeneralName")),
+          text("templateExportFileSuffix")
+        ].join("_");
+        downloadTextFile(JSON.stringify(payload, null, 2), fileName, "application/json;charset=utf-8;");
+        setStatus(text("templateExportStatus") + fileName, "ok");
+      }
+
+      function importTemplateFromFile(event) {
+        const input = event.target;
+        const file = input.files && input.files[0];
+        if (!file) {
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(String(reader.result || "{}"));
+            const imported = normalizeImportedTemplate(parsed);
+            customTemplates.push(imported);
+            persistCustomTemplates();
+            selectedTemplateId = imported.id;
+            renderTemplateLibrary();
+            setStatus(text("templateImportStatus") + imported.name, "ok");
+          } catch (error) {
+            setStatus(text("templateImportFailed"), "warn");
+          } finally {
+            input.value = "";
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      }
+
+      function buildTemplateSummaryHtml(template) {
+        const config = cloneConfig(template.config);
+        const lines = [
+          "<p><strong>" + escapeHtml(template.name) + "</strong></p>",
+          "<p>" + escapeHtml(template.description || "") + "</p>",
+          "<p>" + escapeHtml(text("templateType")) + ": " + escapeHtml(template.builtIn ? text("templateBuiltIn") : text("templateCustom")) + "</p>",
+          "<p>" + escapeHtml(text("templateBroker")) + ": " + escapeHtml(config.brokerName || text("notFilled")) + "</p>",
+          "<p>" + escapeHtml(text("templateItemCount")) + ": " + escapeHtml(String((config.items || []).length)) + "</p>",
+          "<p>" + escapeHtml(text("templateDefaultUnit")) + ": " + escapeHtml(formatNumber(config.defaultUnit || 0)) + "</p>",
+          "<p>" + escapeHtml(text("templateRuleHint")) + "</p>"
+        ];
+        return lines.join("");
+      }
+
+      function buildAutoTemplateDescription(config) {
+        const itemCount = (config.items || []).length;
+        return "\u4fdd\u7559 " + itemCount + " \u4e2a\u9879\u76ee\u7ed3\u6784\u3001\u7ed3\u7b97\u5355\u4f4d\u3001\u8d39\u7387\u548c\u786e\u8ba4\u5355\u53c2\u6570\u9ed8\u8ba4\u503c\u3002";
+      }
+
+      function createCustomTemplateId() {
+        return "custom_" + Date.now() + "_" + Math.random().toString(16).slice(2, 8);
+      }
+
+      function syncBrokerToConfirmation(previousBroker, currentBroker) {
+        const partyAFull = state.confirmation.partyAFull || "";
+        const contractName = state.confirmation.contractName || "";
+        const samplePartyAFull = text("samplePartyAFull");
+        const sampleContractName = text("sampleContractName");
+        const autoContractByOld = (previousBroker || "") + text("contractSuffix");
+
+        if (!partyAFull || partyAFull === previousBroker || partyAFull === samplePartyAFull) {
+          state.confirmation.partyAFull = currentBroker || "";
+        }
+
+        if (!contractName || contractName === sampleContractName || contractName === autoContractByOld) {
+          state.confirmation.contractName = currentBroker ? currentBroker + text("contractSuffix") : "";
+        }
+      }
+
+      function bindConfirmationEvents() {
+        [
+          ["confirmNumber", "number", false],
+          ["confirmTaxRate", "taxRate", true],
+          ["confirmContractYear", "contractYear", false],
+          ["confirmServiceStart", "serviceStart", false],
+          ["confirmServiceEnd", "serviceEnd", false],
+          ["confirmContractName", "contractName", false],
+          ["confirmPartyAFull", "partyAFull", false],
+          ["confirmPartyBFull", "partyBFull", false],
+          ["confirmPartyAOwner", "partyAOwner", false],
+          ["confirmPartyAContact", "partyAContact", false],
+          ["confirmPartyADate", "partyADate", false],
+          ["confirmPartyBOwner", "partyBOwner", false],
+          ["confirmPartyBContact", "partyBContact", false],
+          ["confirmPartyBDate", "partyBDate", false],
+          ["confirmOtherNotes", "otherNotes", false]
+        ].forEach(function (config) {
+          const el = els[config[0]];
+          el.addEventListener("input", function () {
+            state.confirmation[config[1]] = config[2] ? toNumber(el.value) : el.value;
+            refreshOutputs();
+          });
+        });
+      }
+
+      function bindBoardEvents() {
+        document.getElementById("saveRecordBtn").addEventListener("click", saveCurrentAsRecord);
+        document.getElementById("updateRecordBtn").addEventListener("click", updateCurrentRecord);
+        document.getElementById("clearRecordBtn").addEventListener("click", function () {
+          activeRecordId = "";
+          resetRecordEditor();
+          renderBoard();
+        });
+        els.recordFilterStatus.addEventListener("change", renderBoard);
+
+        els.recordTableBody.addEventListener("click", function (event) {
+          const button = event.target.closest("button[data-record-action]");
+          if (!button) {
+            return;
+          }
+          const action = button.getAttribute("data-record-action");
+          const recordId = button.getAttribute("data-record-id");
+
+          if (action === "load") {
+            loadRecord(recordId);
+            return;
+          }
+
+          if (action === "delete") {
+            deleteRecord(recordId);
+          }
+        });
+      }
+
+      function bindImportEvents() {
+        document.getElementById("importExcelBtn").addEventListener("click", function () {
+          els.importExcelInput.click();
+        });
+
+        els.importExcelInput.addEventListener("change", handleImportFileChange);
+        els.importSheetSelect.addEventListener("change", rebuildImportSheet);
+        els.importHeaderRow.addEventListener("input", refreshImportPreview);
+        els.importDataRow.addEventListener("input", refreshImportPreview);
+        document.getElementById("autoMapBtn").addEventListener("click", autoMapImportFields);
+        document.getElementById("applyImportBtn").addEventListener("click", applyImportToState);
+
+        els.importMappingGrid.addEventListener("change", function (event) {
+          const select = event.target.closest("select[data-import-field]");
+          if (!select) {
+            return;
+          }
+          importMapping[select.getAttribute("data-import-field")] = select.value;
+        });
+      }
+
+      function renderStatusSelects() {
+        const options = STATUS_OPTIONS.map(function (status) {
+          return '<option value="' + escapeAttr(status.id) + '">' + escapeHtml(status.label) + "</option>";
+        }).join("");
+        els.recordStatus.innerHTML = options;
+        els.recordFilterStatus.innerHTML = '<option value="">\u5168\u90e8\u72b6\u6001</option>' + options;
+        els.recordStatus.value = STATUS_OPTIONS[0].id;
+        els.recordFilterStatus.value = "";
+      }
+
+      function resetRecordEditor() {
+        els.recordName.value = buildDefaultRecordName();
+        els.recordStatus.value = STATUS_OPTIONS[0].id;
+        els.recordNextActionDate.value = "";
+        els.recordNote.value = "";
+      }
+
+      function resetImportState() {
+        importWorkbook = null;
+        importSheetRows = [];
+        importSheetRowsRaw = [];
+        importMapping = {};
+        els.importWorkbookName.value = "";
+        els.importSheetSelect.innerHTML = "";
+        els.importHeaderRow.value = 1;
+        els.importDataRow.value = 2;
+        els.importHint.innerHTML = "<p>Excel \u5bfc\u5165\u652f\u6301 .xlsx / .xls / .csv\u3002\u8bf7\u9009\u62e9\u5de5\u4f5c\u8868\u540e\u914d\u7f6e\u5217\u6620\u5c04\uff0c\u518d\u751f\u6210\u5f53\u524d\u7ed3\u7b97\u9875\u3002</p>";
+        renderImportPreview();
+      }
+
+      function syncDraftRecordFields() {
+        if (!activeRecordId && !els.recordName.matches(":focus")) {
+          els.recordName.value = buildDefaultRecordName();
+        }
+      }
+
+      function buildDefaultRecordName() {
+        const broker = state.brokerName || "\u672a\u547d\u540d\u5238\u5546";
+        const period = state.period || "\u672a\u8bbe\u7f6e\u5468\u671f";
+        return broker + " - " + period;
+      }
+
+      function renderBoard() {
+        renderBoardSummary();
+        renderRecordTable();
+      }
+
+      function renderBoardSummary() {
+        const totalFee = settlementRecords.reduce(function (sum, record) {
+          return roundMoney(sum + toNumber(record.totalFee));
+        }, 0);
+        const metrics = [
+          { label: "\u8bb0\u5f55\u603b\u6570", value: String(settlementRecords.length), hint: "\u672c\u5730\u5df2\u4fdd\u5b58\u7684\u7ed3\u7b97\u8ddf\u8e2a\u8bb0\u5f55" },
+          { label: "\u5408\u8ba1\u8d39\u7528", value: formatNumber(totalFee, 2), hint: "\u6240\u6709\u8bb0\u5f55\u7684\u672c\u671f\u8d39\u7528\u5408\u8ba1" },
+          { label: "\u5f85\u53d1\u9001\u786e\u8ba4\u5355", value: String(countRecordsByStatus("confirm")), hint: "\u5f53\u524d\u5904\u4e8e\u53d1\u9001\u524d\u9636\u6bb5" },
+          { label: "\u5df2\u786e\u8ba4", value: String(countRecordsByStatus("confirmed")), hint: "\u5df2\u5b8c\u6210\u5ba2\u6237\u786e\u8ba4" },
+          { label: "\u5f85\u56de\u6b3e", value: String(countRecordsByStatus("payment")), hint: "\u5df2\u5f00\u7968\u6216\u786e\u8ba4\u540e\u7b49\u5f85\u4ed8\u6b3e" },
+          { label: "\u5df2\u4ed8\u6b3e", value: String(countRecordsByStatus("paid")), hint: "\u8d44\u91d1\u5df2\u5230\u8d26\u7684\u8bb0\u5f55" },
+          { label: "\u5f02\u5e38", value: String(countRecordsByStatus("exception")), hint: "\u9700\u8981\u989d\u5916\u8ddf\u8fdb\u7684\u8bb0\u5f55" }
+        ];
+
+        els.boardSummary.innerHTML = metrics.map(function (metric) {
+          return [
+            '<article class="summary-card">',
+              "<span>" + escapeHtml(metric.label) + "</span>",
+              "<strong>" + escapeHtml(metric.value) + "</strong>",
+              "<em>" + escapeHtml(metric.hint) + "</em>",
+            "</article>"
+          ].join("");
+        }).join("");
+      }
+
+      function renderRecordTable() {
+        const filter = els.recordFilterStatus.value;
+        const rows = settlementRecords
+          .filter(function (record) {
+            return !filter || record.status === filter;
+          })
+          .sort(function (left, right) {
+            return String(right.updatedAt).localeCompare(String(left.updatedAt));
+          });
+
+        if (!rows.length) {
+          els.recordTableBody.innerHTML = '<tr><td colspan="10">\u5f53\u524d\u6ca1\u6709\u7ed3\u7b97\u8ddf\u8e2a\u8bb0\u5f55\u3002</td></tr>';
+          return;
+        }
+
+        els.recordTableBody.innerHTML = rows.map(function (record) {
+          const statusMeta = getStatusMeta(record.status);
+          return [
+            "<tr>",
+              "<td>" + escapeHtml(record.name || "") + (record.id === activeRecordId ? " <strong>(\u5f53\u524d)</strong>" : "") + "</td>",
+              "<td>" + escapeHtml(record.brokerName || "") + "</td>",
+              "<td>" + escapeHtml(record.period || "") + "</td>",
+              '<td><span class="status-pill ' + statusMeta.className + '">' + escapeHtml(statusMeta.label) + "</span></td>",
+              '<td class="num">' + formatNumber(record.totalFee || 0, 2) + "</td>",
+              '<td class="num">' + formatNumber(record.totalSettled || 0) + "</td>",
+              "<td>" + escapeHtml(record.nextActionDate || "") + "</td>",
+              "<td>" + escapeHtml(formatDateTimeDisplay(record.updatedAt)) + "</td>",
+              "<td>" + escapeHtml(record.note || "") + "</td>",
+              '<td><div class="board-actions"><button class="ghost small-btn" type="button" data-record-action="load" data-record-id="' + escapeAttr(record.id) + '">\u52a0\u8f7d</button><button class="ghost danger small-btn" type="button" data-record-action="delete" data-record-id="' + escapeAttr(record.id) + '">\u5220\u9664</button></div></td>',
+            "</tr>"
+          ].join("");
+        }).join("");
+      }
+
+      function countRecordsByStatus(statusId) {
+        return settlementRecords.filter(function (record) {
+          return record.status === statusId;
+        }).length;
+      }
+
+      function getStatusMeta(statusId) {
+        return STATUS_OPTIONS.find(function (status) {
+          return status.id === statusId;
+        }) || STATUS_OPTIONS[0];
+      }
+
+      function saveCurrentAsRecord() {
+        const record = buildSettlementRecord(false);
+        settlementRecords.push(record);
+        activeRecordId = record.id;
+        persistSettlementRecords();
+        renderBoard();
+        setStatus("\u5df2\u4fdd\u5b58\u7ed3\u7b97\u8ddf\u8e2a\u8bb0\u5f55\uff1a" + record.name, "ok");
+      }
+
+      function updateCurrentRecord() {
+        if (!activeRecordId) {
+          setStatus("\u8bf7\u5148\u52a0\u8f7d\u4e00\u6761\u8bb0\u5f55\u6216\u76f4\u63a5\u4fdd\u5b58\u4e3a\u65b0\u8bb0\u5f55\u3002", "warn");
+          return;
+        }
+
+        const updatedRecord = buildSettlementRecord(true);
+        settlementRecords = settlementRecords.map(function (record) {
+          return record.id === activeRecordId ? updatedRecord : record;
+        });
+        persistSettlementRecords();
+        renderBoard();
+        setStatus("\u5df2\u66f4\u65b0\u7ed3\u7b97\u8ddf\u8e2a\u8bb0\u5f55\uff1a" + updatedRecord.name, "ok");
+      }
+
+      function buildSettlementRecord(keepId) {
+        const summary = calculateSummary(lastCalculated);
+        return {
+          id: keepId && activeRecordId ? activeRecordId : createRecordId(),
+          name: els.recordName.value.trim() || buildDefaultRecordName(),
+          brokerName: state.brokerName || "",
+          period: state.period || "",
+          status: els.recordStatus.value || STATUS_OPTIONS[0].id,
+          nextActionDate: els.recordNextActionDate.value || "",
+          note: els.recordNote.value.trim(),
+          totalFee: summary.fee,
+          totalSettled: summary.settled,
+          totalPending: summary.pending,
+          updatedAt: new Date().toISOString(),
+          snapshot: serializeConfig(state, false)
+        };
+      }
+
+      function createRecordId() {
+        return "record_" + Date.now() + "_" + Math.random().toString(16).slice(2, 8);
+      }
+
+      function loadRecord(recordId) {
+        const record = settlementRecords.find(function (entry) {
+          return entry.id === recordId;
+        });
+        if (!record) {
+          return;
+        }
+
+        activeRecordId = record.id;
+        state = cloneConfig(record.snapshot);
+        syncBaseInputs();
+        syncConfirmationInputs();
+        renderEditors();
+        refreshOutputs();
+        els.recordName.value = record.name || buildDefaultRecordName();
+        els.recordStatus.value = record.status || STATUS_OPTIONS[0].id;
+        els.recordNextActionDate.value = record.nextActionDate || "";
+        els.recordNote.value = record.note || "";
+        renderBoard();
+        setStatus("\u5df2\u52a0\u8f7d\u8bb0\u5f55\uff1a" + record.name, "ok");
+      }
+
+      function deleteRecord(recordId) {
+        const record = settlementRecords.find(function (entry) {
+          return entry.id === recordId;
+        });
+        if (!record) {
+          return;
+        }
+
+        if (!window.confirm("\u786e\u5b9a\u5220\u9664\u8be5\u7ed3\u7b97\u8ddf\u8e2a\u8bb0\u5f55\u5417\uff1f")) {
+          return;
+        }
+
+        settlementRecords = settlementRecords.filter(function (entry) {
+          return entry.id !== recordId;
+        });
+        if (activeRecordId === recordId) {
+          activeRecordId = "";
+          resetRecordEditor();
+        }
+        persistSettlementRecords();
+        renderBoard();
+        setStatus("\u5df2\u5220\u9664\u8bb0\u5f55\uff1a" + record.name, "ok");
+      }
+
+      function loadSettlementRecords() {
+        try {
+          const raw = window.localStorage.getItem(RECORD_STORAGE_KEY);
+          if (!raw) {
+            return [];
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (error) {
+          return [];
+        }
+      }
+
+      function persistSettlementRecords() {
+        try {
+          window.localStorage.setItem(RECORD_STORAGE_KEY, JSON.stringify(settlementRecords));
+        } catch (error) {
+          setStatus("\u672c\u5730\u8ddf\u8e2a\u8bb0\u5f55\u4fdd\u5b58\u5931\u8d25\uff0c\u8bf7\u68c0\u67e5\u6d4f\u89c8\u5668\u5b58\u50a8\u6743\u9650\u3002", "warn");
+        }
+      }
+
+      function handleImportFileChange(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) {
+          return;
+        }
+
+        if (typeof XLSX === "undefined") {
+          setStatus("Excel \u89e3\u6790\u5f15\u64ce\u672a\u52a0\u8f7d\u6210\u529f\uff0c\u8bf7\u68c0\u67e5 xlsx.full.min.js \u662f\u5426\u5b58\u5728\u3002", "warn");
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            importWorkbook = XLSX.read(reader.result, { type: "array" });
+            els.importWorkbookName.value = file.name;
+            els.importSheetSelect.innerHTML = importWorkbook.SheetNames.map(function (sheetName) {
+              return '<option value="' + escapeAttr(sheetName) + '">' + escapeHtml(sheetName) + "</option>";
+            }).join("");
+            els.importSheetSelect.value = importWorkbook.SheetNames[0] || "";
+            rebuildImportSheet();
+            setStatus("Excel \u5df2\u8f7d\u5165\uff1a" + file.name, "ok");
+          } catch (error) {
+            setStatus("Excel \u89e3\u6790\u5931\u8d25\uff0c\u8bf7\u786e\u8ba4\u6587\u4ef6\u683c\u5f0f\u6b63\u786e\u3002", "warn");
+          } finally {
+            event.target.value = "";
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      function rebuildImportSheet() {
+        if (!importWorkbook || !els.importSheetSelect.value) {
+          renderImportPreview();
+          return;
+        }
+
+        const worksheet = importWorkbook.Sheets[els.importSheetSelect.value];
+        const parsedRows = XLSX.utils.sheet_to_json(worksheet, {
+          header: 1,
+          raw: false,
+          defval: "",
+          blankrows: true
+        });
+        const parsedRowsRaw = XLSX.utils.sheet_to_json(worksheet, {
+          header: 1,
+          raw: true,
+          defval: "",
+          blankrows: true
+        });
+        const worksheetRange = XLSX.utils.decode_range(worksheet["!ref"] || "A1:A1");
+        const columnCount = Math.max(1, worksheetRange.e.c - worksheetRange.s.c + 1);
+        const leadingBlankRows = Array.from({ length: worksheetRange.s.r }, function () {
+          return Array(columnCount).fill("");
+        });
+        importSheetRows = leadingBlankRows.concat(parsedRows);
+        importSheetRowsRaw = leadingBlankRows.concat(parsedRowsRaw);
+        autoMapImportFields();
+        renderImportPreview();
+      }
+
+      function autoMapImportFields() {
+        const headers = getImportHeaders();
+        importMapping = {};
+
+        IMPORT_FIELD_DEFS.forEach(function (fieldDef) {
+          const index = headers.findIndex(function (header) {
+            return matchesImportField(fieldDef.key, header);
+          });
+          importMapping[fieldDef.key] = index >= 0 ? String(index) : "";
+        });
+
+        renderImportPreview();
+      }
+
+      function refreshImportPreview() {
+        renderImportPreview();
+      }
+
+      function renderImportPreview() {
+        const headers = getImportHeaders();
+        const dataRows = getImportDataRows();
+        els.importSheetNameDisplay.textContent = els.importSheetSelect.value || "-";
+        els.importColumnCount.textContent = String(headers.length);
+        els.importRowCount.textContent = String(dataRows.length);
+        els.importHint.innerHTML = "<p>\u5f53\u524d\u5de5\u4f5c\u8868\uff1a" + escapeHtml(els.importSheetSelect.value || "-") + "\uff0c\u8868\u5934\u884c\uff1a" + escapeHtml(String(Math.max(1, toInteger(els.importHeaderRow.value, 1)))) + "\uff0c\u6570\u636e\u8d77\u59cb\u884c\uff1a" + escapeHtml(String(Math.max(2, toInteger(els.importDataRow.value, 2)))) + "\u3002</p>";
+
+        renderImportMappingGrid(headers);
+
+        if (!headers.length) {
+          els.importPreviewHead.innerHTML = "";
+          els.importPreviewBody.innerHTML = "";
+          els.importPreviewNote.textContent = "\u5c1a\u672a\u8f7d\u5165 Excel \u6216\u5f53\u524d\u5de5\u4f5c\u8868\u65e0\u6570\u636e\u3002";
+          return;
+        }
+
+        els.importPreviewHead.innerHTML = "<tr>" + headers.map(function (header, index) {
+          return "<th>" + escapeHtml(header || ("Column " + String(index + 1))) + "</th>";
+        }).join("") + "</tr>";
+
+        const previewRows = dataRows.slice(0, 8);
+        els.importPreviewBody.innerHTML = previewRows.map(function (row) {
+          return "<tr>" + headers.map(function (_header, index) {
+            return "<td>" + escapeHtml(String(row[index] || "")) + "</td>";
+          }).join("") + "</tr>";
+        }).join("");
+
+        els.importPreviewNote.textContent = "\u9884\u89c8\u4ec5\u5c55\u793a\u524d 8 \u884c\u6570\u636e\u3002\u6620\u5c04\u5b8c\u6210\u540e\u70b9\u51fb\u201c\u5e94\u7528\u5bfc\u5165\u7ed3\u679c\u201d\u5373\u53ef\u751f\u6210\u5f53\u524d\u7ed3\u7b97\u9875\u3002";
+      }
+
+      function renderImportMappingGrid(headers) {
+        if (!headers.length) {
+          els.importMappingGrid.innerHTML = '<div class="empty-state">\u8bf7\u5148\u9009\u62e9 Excel \u6587\u4ef6\u3002</div>';
+          return;
+        }
+
+        els.importMappingGrid.innerHTML = IMPORT_FIELD_DEFS.map(function (fieldDef) {
+          const value = importMapping[fieldDef.key] || "";
+          return [
+            '<label class="field">',
+              "<span>" + escapeHtml(fieldDef.label) + "</span>",
+              '<select data-import-field="' + escapeAttr(fieldDef.key) + '">',
+                '<option value="">\u4e0d\u5bfc\u5165</option>',
+                headers.map(function (header, index) {
+                  return '<option value="' + String(index) + '"' + (value === String(index) ? " selected" : "") + ">" + escapeHtml(header || ("Column " + String(index + 1))) + "</option>";
+                }).join(""),
+              "</select>",
+            "</label>"
+          ].join("");
+        }).join("");
+      }
+
+      function getImportHeaders() {
+        const headerRowIndex = Math.max(0, toInteger(els.importHeaderRow.value, 1) - 1);
+        const row = importSheetRows[headerRowIndex] || [];
+        return row.map(function (cell, index) {
+          return String(cell || ("Column " + String(index + 1))).trim();
+        });
+      }
+
+      function getImportDataRows(useRaw) {
+        const dataRowIndex = Math.max(1, toInteger(els.importDataRow.value, 2) - 1);
+        return (useRaw ? importSheetRowsRaw : importSheetRows).slice(dataRowIndex);
+      }
+
+      function matchesImportField(fieldKey, header) {
+        const normalized = normalizeHeader(header);
+        const headerRules = {
+          projectName: ["\u9879\u76ee\u540d\u79f0", "\u7b56\u7565\u540d\u79f0", "\u7b97\u6cd5\u540d\u79f0", "\u4ea7\u54c1\u540d\u79f0", "\u670d\u52a1\u9879\u76ee", "\u9879\u76ee", "\u4ea7\u54c1", "projectname", "strategyname", "algoname", "productname", "project"],
+          current: ["\u65b0\u589e", "\u672c\u671f\u65b0\u589e", "\u672c\u671f\u4ea4\u6613\u91cf", "\u65b0\u589e\u4ea4\u6613\u91cf", "current", "newvolume"],
+          carryover: ["\u4e0a\u671f\u7ed3\u8f6c", "\u671f\u521d\u7ed3\u8f6c", "\u7ed3\u8f6c", "carry", "carryover"],
+          pending: ["\u5f85\u7ed3\u7b97", "\u5f85\u7ed3\u7b97\u5408\u8ba1", "\u5408\u8ba1\u5f85\u7ed3\u7b97\u4ea4\u6613\u91cf", "\u5f85\u7ed3\u7b97\u4ea4\u6613\u91cf\u5408\u8ba1", "pending", "unsettled"],
+          deductionQuota: ["\u672c\u671f\u62b5\u6263\u989d\u5ea6", "\u53ef\u7528\u62b5\u6263\u989d\u5ea6", "\u62b5\u6263\u989d\u5ea6\u4e0a\u9650", "deductionquota", "quota"],
+          deduction: ["\u62b5\u6263\u91cf", "\u672c\u671f\u62b5\u6263\u91cf", "\u5df2\u62b5\u6263", "deduction", "offset"],
+          remaining: ["\u5269\u4f59\u62b5\u6263\u989d\u5ea6", "\u5269\u4f59\u53ef\u62b5\u6263\u989d\u5ea6", "remaining"],
+          settlementUnit: ["\u7ed3\u7b97\u5355\u4f4d", "\u95e8\u69db", "\u9608\u503c", "unit", "lot"],
+          settled: ["\u672c\u671f\u7ed3\u7b97\u4ea4\u6613\u91cf", "\u5df2\u7ed3\u7b97\u4ea4\u6613\u91cf", "settledvolume", "settledamount", "settled"],
+          carryForward: ["\u7ed3\u8f6c\u81f3\u4e0b\u671f", "\u4e0d\u6ee11\u4ebf\u7ed3\u8f6c\u81f3\u4e0b\u671f", "\u7ed3\u8f6c\u4e0b\u671f", "carryforward", "rollover"],
+          rate: ["\u8d39\u7387", "\u7b97\u6cd5\u8d39\u7387", "\u670d\u52a1\u8d39\u7387", "rate"],
+          fee: ["\u8d39\u7528", "\u672c\u671f\u8d39\u7528", "\u670d\u52a1\u8d39", "\u7b97\u6cd5\u670d\u52a1\u8d39", "fee", "amount"],
+          brokerName: ["\u5238\u5546", "\u5ba2\u6237", "\u673a\u6784", "broker"],
+          period: ["\u7ed3\u7b97\u5468\u671f", "\u5468\u671f", "\u671f\u95f4", "\u6240\u5c5e\u671f\u95f4", "period"],
+          defaultUnit: ["\u9ed8\u8ba4\u7ed3\u7b97\u5355\u4f4d", "\u6807\u51c6\u7ed3\u7b97\u5355\u4f4d", "\u9ed8\u8ba4\u95e8\u69db"],
+          memo: ["\u5907\u6ce8", "\u8bf4\u660e", "\u53e3\u5f84", "memo", "remark", "note"],
+          confirmNumber: ["\u786e\u8ba4\u5355\u7f16\u53f7", "\u7f16\u53f7", "\u5355\u53f7", "confirmnumber"],
+          taxRate: ["\u7a0e\u7387", "taxrate", "vat"],
+          contractYear: ["\u5408\u540c\u5e74", "\u5e74\u4efd", "contractyear"],
+          serviceStart: ["\u5f00\u59cb", "\u8d77\u59cb", "\u670d\u52a1\u5f00\u59cb", "start", "servicestart"],
+          serviceEnd: ["\u7ed3\u675f", "\u622a\u6b62", "\u670d\u52a1\u7ed3\u675f", "end", "serviceend"],
+          contractName: ["\u5408\u540c\u540d\u79f0", "\u5408\u540c\u540d", "contractname"],
+          partyAFull: ["\u7532\u65b9\u5168\u79f0", "\u7532\u65b9", "partya"],
+          partyBFull: ["\u4e59\u65b9\u5168\u79f0", "\u4e59\u65b9", "partyb"],
+          partyAOwner: ["\u7532\u65b9\u7b7e\u5b57\u4eba", "\u7532\u65b9\u7b7e\u7f72\u4eba", "\u7532\u65b9\u8d1f\u8d23\u4eba", "partyaowner"],
+          partyAContact: ["\u7532\u65b9\u8054\u7cfb\u65b9\u5f0f", "\u7532\u65b9\u8054\u7cfb", "partyacontact"],
+          partyADate: ["\u7532\u65b9\u7b7e\u7f72\u65e5\u671f", "\u7532\u65b9\u65e5\u671f", "partyadate"],
+          partyBOwner: ["\u4e59\u65b9\u7b7e\u5b57\u4eba", "\u4e59\u65b9\u7b7e\u7f72\u4eba", "\u4e59\u65b9\u8d1f\u8d23\u4eba", "partybowner"],
+          partyBContact: ["\u4e59\u65b9\u8054\u7cfb\u65b9\u5f0f", "\u4e59\u65b9\u8054\u7cfb", "partybcontact"],
+          partyBDate: ["\u4e59\u65b9\u7b7e\u7f72\u65e5\u671f", "\u4e59\u65b9\u65e5\u671f", "partybdate"],
+          otherNotes: ["\u5176\u4ed6\u8bf4\u660e", "\u8865\u5145\u8bf4\u660e", "\u5907\u6ce8\u6761\u6b3e", "othernotes"]
+        };
+
+        return (headerRules[fieldKey] || []).some(function (rule) {
+          return normalized.indexOf(normalizeHeader(rule)) >= 0;
+        });
+      }
+
+      function normalizeHeader(value) {
+        return String(value || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9\u4e00-\u9fa5]/g, "");
+      }
+
+      function applyImportToState() {
+        const headers = getImportHeaders();
+        const dataRows = getImportDataRows(true);
+        if (!headers.length || !dataRows.length) {
+          setStatus("Excel \u9884\u89c8\u4e2d\u6ca1\u6709\u53ef\u5bfc\u5165\u7684\u6570\u636e\u3002", "warn");
+          return;
+        }
+
+        const rowFields = IMPORT_FIELD_DEFS.filter(function (fieldDef) {
+          return fieldDef.scope === "row";
+        });
+        const importedItems = [];
+        const inferredNameCounts = {};
+        let activeHeaders = headers.slice();
+
+        dataRows.forEach(function (row) {
+          const rowHeaders = row.map(function (cell, index) {
+            return String(cell || ("Column " + String(index + 1))).trim();
+          });
+          if (looksLikeImportHeaderRow(rowHeaders)) {
+            activeHeaders = rowHeaders;
+            return;
+          }
+
+          const item = createItem({ settlementUnit: state.defaultUnit || 100000000 });
+          let hasData = false;
+
+          rowFields.forEach(function (fieldDef) {
+            const mappedIndex = importMapping[fieldDef.key];
+            if (mappedIndex === "" || mappedIndex == null) {
+              return;
+            }
+            const rawValue = row[Number(mappedIndex)];
+            const parsedValue = applyImportedValue(item, fieldDef, rawValue, item[fieldDef.target]);
+            if (isMeaningfulImportedValue(fieldDef, rawValue, parsedValue)) {
+              hasData = true;
+            }
+          });
+
+          if (!hasData) {
+            return;
+          }
+
+          if ((item.name || "") === text("newProject")) {
+            const inferredProjectName = inferImportProjectName(activeHeaders);
+            if (inferredProjectName) {
+              const inferredCount = (inferredNameCounts[inferredProjectName] || 0) + 1;
+              inferredNameCounts[inferredProjectName] = inferredCount;
+              item.name = inferredCount > 1
+                ? inferredProjectName + " " + String(inferredCount)
+                : inferredProjectName;
+            }
+          }
+
+          importedItems.push(item);
+        });
+
+        if (!importedItems.length) {
+          setStatus("Excel \u5bfc\u5165\u672a\u751f\u6210\u4efb\u4f55\u9879\u76ee\u884c\uff0c\u8bf7\u68c0\u67e5\u6620\u5c04\u548c\u6570\u636e\u8d77\u59cb\u884c\u3002", "warn");
+          return;
+        }
+
+        const previousBroker = state.brokerName;
+        state.items = importedItems;
+        applyImportBaseFields(dataRows);
+        syncBrokerToConfirmation(previousBroker, state.brokerName);
+        syncBaseInputs();
+        syncConfirmationInputs();
+        renderEditors();
+        refreshOutputs();
+        setStatus("Excel \u5df2\u5bfc\u5165\u5e76\u751f\u6210 " + importedItems.length + " \u4e2a\u7ed3\u7b97\u9879\u76ee\u3002", "ok");
+      }
+
+      function applyImportBaseFields(dataRows) {
+        IMPORT_FIELD_DEFS.filter(function (fieldDef) {
+          return fieldDef.scope !== "row";
+        }).forEach(function (fieldDef) {
+          const mappedIndex = importMapping[fieldDef.key];
+          if (mappedIndex === "" || mappedIndex == null) {
+            return;
+          }
+          const rawValue = findFirstMappedValue(dataRows, Number(mappedIndex), importSheetRows);
+          if (String(rawValue || "").trim() === "") {
+            return;
+          }
+          if (fieldDef.scope === "base") {
+            applyImportedValue(state, fieldDef, rawValue, state[fieldDef.target]);
+          } else if (fieldDef.scope === "confirm") {
+            applyImportedValue(state.confirmation, fieldDef, rawValue, state.confirmation[fieldDef.target]);
+          }
+        });
+      }
+
+      function applyImportedValue(target, fieldDef, rawValue, fallbackValue) {
+        const parsedValue = castImportedValue(rawValue, fieldDef.type, fallbackValue);
+        target[fieldDef.target] = parsedValue;
+        if (fieldDef.modeTarget && String(rawValue || "").trim() !== "") {
+          target[fieldDef.modeTarget] = fieldDef.modeValue || "manual";
+        }
+        return parsedValue;
+      }
+
+      function isMeaningfulImportedValue(fieldDef, rawValue, parsedValue) {
+        if (fieldDef.type === "number") {
+          return Number(parsedValue || 0) !== 0;
+        }
+        return String(rawValue || "").trim() !== "";
+      }
+
+      function inferImportProjectName(headers) {
+        const candidateKeys = ["projectName", "current", "pending", "settled", "fee", "rate"];
+        for (let i = 0; i < candidateKeys.length; i += 1) {
+          const mappedIndex = importMapping[candidateKeys[i]];
+          if (mappedIndex === "" || mappedIndex == null) {
+            continue;
+          }
+          const header = headers[Number(mappedIndex)] || "";
+          const cleaned = cleanImportProjectName(header);
+          if (cleaned) {
+            return cleaned;
+          }
+        }
+        return "";
+      }
+
+      function looksLikeImportHeaderRow(headers) {
+        const headerKeys = ["period", "current", "carryover", "pending", "deduction", "remaining", "settled", "carryForward", "rate", "fee"];
+        let matchCount = 0;
+        for (let i = 0; i < headers.length; i += 1) {
+          const header = headers[i];
+          if (!String(header || "").trim()) {
+            continue;
+          }
+          if (headerKeys.some(function (fieldKey) {
+            return matchesImportField(fieldKey, header);
+          })) {
+            matchCount += 1;
+          }
+        }
+        return matchCount >= 3;
+      }
+
+      function cleanImportProjectName(value) {
+        return String(value || "")
+          .replace(/\u5408\u8ba1\u5f85\u7ed3\u7b97\u4ea4\u6613\u91cf$/g, "")
+          .replace(/\u5f85\u7ed3\u7b97\u4ea4\u6613\u91cf\u5408\u8ba1$/g, "")
+          .replace(/\u672c\u671f\u7ed3\u7b97\u4ea4\u6613\u91cf$/g, "")
+          .replace(/\u5df2\u7ed3\u7b97\u4ea4\u6613\u91cf$/g, "")
+          .replace(/\u672c\u671f\u65b0\u589e\u4ea4\u6613\u91cf$/g, "")
+          .replace(/\u672c\u671f\u65b0\u589e$/g, "")
+          .replace(/\u65b0\u589e\u4ea4\u6613\u91cf$/g, "")
+          .replace(/\u65b0\u589e$/g, "")
+          .replace(/\u672c\u671f\u8d39\u7528$/g, "")
+          .replace(/\u8d39\u7387$/g, "")
+          .replace(/\u670d\u52a1\u8d39\u7387$/g, "")
+          .replace(/\u4e0d\u6ee1\d+\u4ebf\u7ed3\u8f6c\u81f3\u4e0b\u671f$/g, "")
+          .replace(/\u7ed3\u8f6c\u81f3\u4e0b\u671f$/g, "")
+          .replace(/[\s_\-:()（）【】]+$/g, "")
+          .trim();
+      }
+
+      function findFirstMappedValue(rows, columnIndex, fallbackRows) {
+        for (let i = 0; i < rows.length; i += 1) {
+          const value = rows[i][columnIndex];
+          if (String(value || "").trim() !== "") {
+            return value;
+          }
+        }
+        if (Array.isArray(fallbackRows)) {
+          for (let i = 0; i < fallbackRows.length; i += 1) {
+            const row = fallbackRows[i] || [];
+            const value = row[columnIndex];
+            if (String(value || "").trim() !== "") {
+              return value;
+            }
+          }
+        }
+        return "";
+      }
+
+      function castImportedValue(value, type, fallbackValue) {
+        if (type === "number") {
+          return parseImportedNumber(value, fallbackValue);
+        }
+        if (type === "date") {
+          return parseImportedDate(value);
+        }
+        return String(value == null ? fallbackValue || "" : value).trim();
+      }
+
+      function parseImportedNumber(value, fallbackValue) {
+        if (value == null || String(value).trim() === "") {
+          return fallbackValue || 0;
+        }
+        const cleaned = String(value).replace(/,/g, "").replace(/%/g, "");
+        const parsed = Number(cleaned);
+        return Number.isFinite(parsed) ? parsed : (fallbackValue || 0);
+      }
+
+      function parseImportedDate(value) {
+        if (!value) {
+          return "";
+        }
+        if (value instanceof Date && !Number.isNaN(value.getTime())) {
+          return [
+            value.getFullYear(),
+            String(value.getMonth() + 1).padStart(2, "0"),
+            String(value.getDate()).padStart(2, "0")
+          ].join("-");
+        }
+        if (typeof value === "number" && Number.isFinite(value)) {
+          const excelDate = new Date(Math.round((value - 25569) * 86400 * 1000));
+          if (!Number.isNaN(excelDate.getTime())) {
+            return [
+              excelDate.getUTCFullYear(),
+              String(excelDate.getUTCMonth() + 1).padStart(2, "0"),
+              String(excelDate.getUTCDate()).padStart(2, "0")
+            ].join("-");
+          }
+        }
+        const normalized = String(value).trim().replace(/\./g, "-").replace(/\//g, "-").replace(/\u5e74/g, "-").replace(/\u6708/g, "-").replace(/\u65e5/g, "");
+        const parts = normalized.split("-").filter(Boolean);
+        if (parts.length >= 3) {
+          return parts[0].padStart(4, "0") + "-" + parts[1].padStart(2, "0") + "-" + parts[2].padStart(2, "0");
+        }
+        return "";
+      }
+
+      function bindEditorEvents() {
+        els.itemEditor.addEventListener("input", handleItemFieldEvent);
+        els.itemEditor.addEventListener("change", handleItemFieldEvent);
+
+        els.itemEditor.addEventListener("click", function (event) {
+          const button = event.target.closest("button[data-action]");
+          if (!button) {
+            return;
+          }
+
+          const itemId = button.getAttribute("data-id");
+          const index = state.items.findIndex(function (item) {
+            return item.id === itemId;
+          });
+
+          if (index === -1) {
+            return;
+          }
+
+          if (button.getAttribute("data-action") === "duplicate") {
+            const source = state.items[index];
+            const duplicate = createItem({
+              name: (source.name || text("unnamed")) + " - " + text("copySuffix"),
+              current: source.current,
+              carryover: source.carryover,
+              pendingMode: source.pendingMode,
+              pendingManual: source.pendingManual,
+              deductionQuota: source.deductionQuota,
+              deductionMode: source.deductionMode,
+              deductionManual: source.deductionManual,
+              remainingMode: source.remainingMode,
+              remainingManual: source.remainingManual,
+              settlementUnit: source.settlementUnit,
+              settledMode: source.settledMode,
+              settledManual: source.settledManual,
+              carryMode: source.carryMode,
+              carryManual: source.carryManual,
+              rate: source.rate,
+              feeMode: source.feeMode,
+              feeManual: source.feeManual
+            });
+            state.items.splice(index + 1, 0, duplicate);
+            renderEditors();
+            refreshOutputs();
+            setStatus(text("statusCopy"), "ok");
+            return;
+          }
+
+          if (button.getAttribute("data-action") === "remove") {
+            if (state.items.length === 1) {
+              state.items = [createItem({ settlementUnit: state.defaultUnit || 100000000 })];
+              renderEditors();
+              refreshOutputs();
+              setStatus(text("statusKeepOne"), "warn");
+              return;
+            }
+
+            state.items.splice(index, 1);
+            renderEditors();
+            refreshOutputs();
+            setStatus(text("statusRemoved"), "ok");
+          }
+        });
+      }
+
+      function handleItemFieldEvent(event) {
+        const field = event.target;
+        const itemId = field.getAttribute("data-id");
+        const key = field.getAttribute("data-key");
+
+        if (!itemId || !key) {
+          return;
+        }
+
+        const item = state.items.find(function (entry) {
+          return entry.id === itemId;
+        });
+
+        if (!item) {
+          return;
+        }
+
+        if (field.tagName === "SELECT") {
+          item[key] = field.value;
+          toggleManualFields(field.closest(".item-card"), item);
+        } else if (field.type === "number") {
+          item[key] = toNumber(field.value);
+        } else {
+          item[key] = field.value;
+        }
+
+        refreshOutputs();
+      }
+
+      function syncBaseInputs() {
+        els.brokerName.value = state.brokerName || "";
+        els.period.value = state.period || "";
+        els.defaultUnit.value = state.defaultUnit || 0;
+        els.memo.value = state.memo || "";
+      }
+
+      function syncConfirmationInputs() {
+        els.confirmNumber.value = state.confirmation.number || "";
+        els.confirmTaxRate.value = state.confirmation.taxRate || 0;
+        els.confirmContractYear.value = state.confirmation.contractYear || "";
+        els.confirmServiceStart.value = state.confirmation.serviceStart || "";
+        els.confirmServiceEnd.value = state.confirmation.serviceEnd || "";
+        els.confirmContractName.value = state.confirmation.contractName || "";
+        els.confirmPartyAFull.value = state.confirmation.partyAFull || "";
+        els.confirmPartyBFull.value = state.confirmation.partyBFull || "";
+        els.confirmPartyAOwner.value = state.confirmation.partyAOwner || "";
+        els.confirmPartyAContact.value = state.confirmation.partyAContact || "";
+        els.confirmPartyADate.value = state.confirmation.partyADate || "";
+        els.confirmPartyBOwner.value = state.confirmation.partyBOwner || "";
+        els.confirmPartyBContact.value = state.confirmation.partyBContact || "";
+        els.confirmPartyBDate.value = state.confirmation.partyBDate || "";
+        els.confirmOtherNotes.value = state.confirmation.otherNotes || "";
+      }
+
+      function renderEditors() {
+        if (!state.items.length) {
+          els.itemEditor.innerHTML = '<div class="empty-state">' + TEXT.noProjects + "</div>";
+          return;
+        }
+
+        els.itemEditor.innerHTML = state.items.map(function (item, index) {
+          return buildItemCard(item, index);
+        }).join("");
+
+        state.items.forEach(function (item) {
+          const card = els.itemEditor.querySelector('[data-card-id="' + item.id + '"]');
+          if (card) {
+            toggleManualFields(card, item);
+          }
+        });
+      }
+
+      function buildItemCard(item, index) {
+        return [
+          '<article class="item-card" data-card-id="' + item.id + '">',
+            '<div class="item-head">',
+              '<div>',
+                '<p class="eyebrow">Project ' + String(index + 1) + "</p>",
+                '<h3 data-output-key="title">' + escapeHtml(item.name || text("unnamed")) + "</h3>",
+              "</div>",
+              '<div class="item-actions">',
+                '<button class="ghost small-btn" type="button" data-action="duplicate" data-id="' + item.id + '">' + TEXT.copyProject + "</button>",
+                '<button class="ghost danger small-btn" type="button" data-action="remove" data-id="' + item.id + '">' + TEXT.removeProject + "</button>",
+              "</div>",
+            "</div>",
+            '<div class="metric-strip">',
+              buildMetric(TEXT.pending, item.id, "pending"),
+              buildMetric(TEXT.deduction, item.id, "deduction"),
+              buildMetric(TEXT.remaining, item.id, "remaining"),
+              buildMetric(TEXT.settled, item.id, "settled"),
+              buildMetric(TEXT.fee, item.id, "fee"),
+            "</div>",
+            '<div class="editor-grid">',
+              buildField(item.id, TEXT.projectName, "name", item.name, "text", "full"),
+              buildField(item.id, TEXT.currentVolume, "current", item.current, "number"),
+              buildField(item.id, TEXT.carryover, "carryover", item.carryover, "number"),
+              buildField(item.id, TEXT.settlementUnit, "settlementUnit", item.settlementUnit, "number"),
+              buildField(item.id, TEXT.rate, "rate", item.rate, "number"),
+              buildSelect(item.id, TEXT.pendingMode, "pendingMode", item.pendingMode),
+              buildManualField(item.id, TEXT.pendingManual, "pendingManual", item.pendingManual, item.pendingMode, "pendingMode"),
+              buildField(item.id, TEXT.deductionQuota, "deductionQuota", item.deductionQuota, "number"),
+              buildSelect(item.id, TEXT.deductionMode, "deductionMode", item.deductionMode),
+              buildManualField(item.id, TEXT.deductionManual, "deductionManual", item.deductionManual, item.deductionMode, "deductionMode"),
+              buildSelect(item.id, TEXT.remainingMode, "remainingMode", item.remainingMode),
+              buildManualField(item.id, TEXT.remainingManual, "remainingManual", item.remainingManual, item.remainingMode, "remainingMode"),
+              buildSelect(item.id, TEXT.settledMode, "settledMode", item.settledMode),
+              buildManualField(item.id, TEXT.settledManual, "settledManual", item.settledManual, item.settledMode, "settledMode"),
+              buildSelect(item.id, TEXT.carryMode, "carryMode", item.carryMode),
+              buildManualField(item.id, TEXT.carryManual, "carryManual", item.carryManual, item.carryMode, "carryMode"),
+              buildSelect(item.id, TEXT.feeMode, "feeMode", item.feeMode),
+              buildManualField(item.id, TEXT.feeManual, "feeManual", item.feeManual, item.feeMode, "feeMode"),
+            "</div>",
+            '<div class="card-note" data-role="card-note"></div>',
+          "</article>"
+        ].join("");
+      }
+
+      function buildMetric(label, itemId, key) {
+        return [
+          '<div class="metric">',
+            "<span>" + label + "</span>",
+            '<strong data-item-output="' + itemId + ":" + key + '">0</strong>',
+          "</div>"
+        ].join("");
+      }
+
+      function buildField(itemId, label, key, value, type, extraClass) {
+        const classes = ["field"];
+        if (extraClass) {
+          classes.push(extraClass);
+        }
+        return [
+          '<label class="' + classes.join(" ") + '">',
+            "<span>" + label + "</span>",
+            '<input type="' + type + '" step="' + (type === "number" ? "any" : "1") + '" data-id="' + itemId + '" data-key="' + key + '" value="' + escapeAttr(value) + '" />',
+          "</label>"
+        ].join("");
+      }
+
+      function buildSelect(itemId, label, key, value) {
+        return [
+          '<label class="field">',
+            "<span>" + label + "</span>",
+            '<select data-id="' + itemId + '" data-key="' + key + '">',
+              '<option value="auto"' + (value === "auto" ? " selected" : "") + ">" + TEXT.auto + "</option>",
+              '<option value="manual"' + (value === "manual" ? " selected" : "") + ">" + TEXT.manual + "</option>",
+            "</select>",
+          "</label>"
+        ].join("");
+      }
+
+      function buildManualField(itemId, label, key, value, mode, targetMode) {
+        const classes = ["field", "manual-field"];
+        if (mode !== "manual") {
+          classes.push("is-hidden");
+        }
+        return [
+          '<label class="' + classes.join(" ") + '" data-manual-for="' + targetMode + '">',
+            "<span>" + label + "</span>",
+            '<input type="number" step="any" data-id="' + itemId + '" data-key="' + key + '" value="' + escapeAttr(value) + '" />',
+          "</label>"
+        ].join("");
+      }
+
+      function toggleManualFields(card, item) {
+        if (!card) {
+          return;
+        }
+
+        const modeMap = {
+          pendingMode: item.pendingMode,
+          deductionMode: item.deductionMode,
+          remainingMode: item.remainingMode,
+          settledMode: item.settledMode,
+          carryMode: item.carryMode,
+          feeMode: item.feeMode
+        };
+
+        card.querySelectorAll("[data-manual-for]").forEach(function (node) {
+          const target = node.getAttribute("data-manual-for");
+          node.classList.toggle("is-hidden", modeMap[target] !== "manual");
+        });
+      }
+
+      function refreshOutputs() {
+        lastCalculated = state.items.map(calculateItem);
+        const summary = calculateSummary(lastCalculated);
+
+        updateReport(summary);
+        updateSummary(summary);
+        updateCards(lastCalculated);
+        renderPreview(lastCalculated, summary);
+        renderConfirmation(summary, lastCalculated);
+        syncDraftRecordFields();
+
+        if (summary.warningCount > 0) {
+          setStatus(text("statusWarnPrefix") + summary.warningCount + text("statusWarnSuffix"), "warn");
+        } else {
+          setStatus(text("statusOkay"), "ok");
+        }
+      }
+
+      function updateReport(summary) {
+        els.reportBroker.textContent = state.brokerName || text("noBroker");
+        els.reportPeriod.textContent = state.period || text("noPeriod");
+        els.reportMemo.textContent = state.memo || text("noMemo");
+        els.sumSettledHint.textContent = text("settled") + " " + formatNumber(summary.settled);
+      }
+
+      function updateSummary(summary) {
+        els.sumItemCount.textContent = String(summary.itemCount);
+        els.sumPending.textContent = formatNumber(summary.pending);
+        els.sumDeductionQuota.textContent = formatNumber(summary.deductionQuota);
+        els.sumDeduction.textContent = formatNumber(summary.deduction);
+        els.sumRemaining.textContent = formatNumber(summary.remaining);
+        els.sumFee.textContent = formatNumber(summary.fee, 2);
+      }
+
+      function updateCards(calculatedItems) {
+        calculatedItems.forEach(function (item) {
+          const card = els.itemEditor.querySelector('[data-card-id="' + item.id + '"]');
+          if (!card) {
+            return;
+          }
+
+          const titleNode = card.querySelector('[data-output-key="title"]');
+          if (titleNode) {
+            titleNode.textContent = item.name || text("unnamed");
+          }
+
+          setCardMetric(item.id, "pending", formatNumber(item.pending));
+          setCardMetric(item.id, "deduction", formatNumber(item.deduction));
+          setCardMetric(item.id, "remaining", formatNumber(item.remaining));
+          setCardMetric(item.id, "settled", formatNumber(item.settled));
+          setCardMetric(item.id, "fee", formatNumber(item.fee, 2));
+
+          const note = card.querySelector('[data-role="card-note"]');
+          if (!note) {
+            return;
+          }
+
+          if (item.warnings.length) {
+            note.classList.add("warn");
+            note.textContent = text("warnPrefix") + item.warnings.join("; ");
+          } else {
+            note.classList.remove("warn");
+            note.textContent = text("healthy");
+          }
+        });
+      }
+
+      function setCardMetric(itemId, key, value) {
+        const node = document.querySelector('[data-item-output="' + itemId + ":" + key + '"]');
+        if (node) {
+          node.textContent = value;
+        }
+      }
+
+      function renderPreview(calculatedItems, summary) {
+        if (!calculatedItems.length) {
+          els.previewBody.innerHTML = "";
+          els.previewFoot.innerHTML = "";
+          els.tableNote.textContent = text("noProjects");
+          return;
+        }
+
+        els.previewBody.innerHTML = calculatedItems.map(function (item) {
+          return [
+            "<tr>",
+              "<td>" + escapeHtml(item.name || text("unnamed")) + "</td>",
+              "<td>" + escapeHtml(state.period || "-") + "</td>",
+              "<td>" + formatNumber(item.current) + "</td>",
+              "<td>" + formatNumber(item.carryover) + "</td>",
+              "<td>" + formatNumber(item.pending) + "</td>",
+              "<td>" + formatNumber(item.deductionQuota) + "</td>",
+              "<td>" + formatNumber(item.deduction) + "</td>",
+              "<td>" + formatNumber(item.remaining) + "</td>",
+              "<td>" + formatNumber(item.settlementUnit) + "</td>",
+              "<td>" + formatNumber(item.settled) + "</td>",
+              "<td>" + formatNumber(item.carryForward) + "</td>",
+              "<td>" + formatRate(item.rate) + "</td>",
+              "<td>" + formatNumber(item.fee, 2) + "</td>",
+            "</tr>"
+          ].join("");
+        }).join("");
+
+        els.previewFoot.innerHTML = [
+          "<tr>",
+            '<td colspan="2">' + TEXT.total + "</td>",
+            "<td>" + formatNumber(summary.current) + "</td>",
+            "<td>" + formatNumber(summary.carryover) + "</td>",
+            "<td>" + formatNumber(summary.pending) + "</td>",
+            "<td>" + formatNumber(summary.deductionQuota) + "</td>",
+            "<td>" + formatNumber(summary.deduction) + "</td>",
+            "<td>" + formatNumber(summary.remaining) + "</td>",
+            "<td>-</td>",
+            "<td>" + formatNumber(summary.settled) + "</td>",
+            "<td>" + formatNumber(summary.carryForward) + "</td>",
+            "<td>-</td>",
+            "<td>" + formatNumber(summary.fee, 2) + "</td>",
+          "</tr>"
+        ].join("");
+
+        if (summary.warningCount > 0) {
+          els.tableNote.textContent = text("noteWarnPrefix") + summary.warningCount + text("noteWarnSuffix");
+        } else {
+          els.tableNote.textContent = text("noteOkay");
+        }
+      }
+
+      function renderConfirmation(summary, calculatedItems) {
+        const confirmData = buildConfirmationData(summary, calculatedItems);
+        els.confirmationPreview.innerHTML = buildConfirmationMarkup(confirmData);
+        els.confirmationNote.textContent = text("confirmAutoNote");
+      }
+
+      function calculateItem(item) {
+        const current = roundValue(nonNegative(item.current));
+        const carryover = roundValue(nonNegative(item.carryover));
+        const pendingAuto = roundValue(current + carryover);
+        const pending = item.pendingMode === "manual" ? roundValue(nonNegative(item.pendingManual)) : pendingAuto;
+
+        const deductionQuota = roundValue(nonNegative(item.deductionQuota));
+        const deductionAuto = roundValue(Math.min(pending, deductionQuota));
+        const deduction = item.deductionMode === "manual" ? roundValue(nonNegative(item.deductionManual)) : deductionAuto;
+
+        const remainingAuto = roundValue(Math.max(deductionQuota - deduction, 0));
+        const remaining = item.remainingMode === "manual" ? roundValue(nonNegative(item.remainingManual)) : remainingAuto;
+
+        const settlementUnit = roundValue(nonNegative(item.settlementUnit));
+        const available = roundValue(Math.max(pending - deduction, 0));
+        const settledAuto = settlementUnit > 0
+          ? roundValue(Math.floor(available / settlementUnit) * settlementUnit)
+          : available;
+        const settled = item.settledMode === "manual" ? roundValue(nonNegative(item.settledManual)) : settledAuto;
+
+        const carryAuto = roundValue(Math.max(available - settled, 0));
+        const carryForward = item.carryMode === "manual" ? roundValue(nonNegative(item.carryManual)) : carryAuto;
+
+        const rate = nonNegative(item.rate);
+        const feeAuto = roundValue(settled * rate);
+        const fee = item.feeMode === "manual" ? roundValue(nonNegative(item.feeManual)) : feeAuto;
+
+        const warnings = [];
+
+        if (item.pendingMode === "manual" && !almostEqual(pendingAuto, pending)) {
+          warnings.push(text("warnPendingMismatch"));
+        }
+        if (deduction > pending) {
+          warnings.push(text("warnDeductionOverPending"));
+        }
+        if (deduction > deductionQuota) {
+          warnings.push(text("warnDeductionOverQuota"));
+        }
+        if (item.remainingMode === "manual" && !almostEqual(remainingAuto, remaining)) {
+          warnings.push(text("warnRemainingMismatch"));
+        }
+        if (settled > available) {
+          warnings.push(text("warnSettledOverAvailable"));
+        }
+        if (item.carryMode === "manual" && !almostEqual(carryAuto, carryForward)) {
+          warnings.push(text("warnCarryMismatch"));
+        }
+        if (item.feeMode === "manual" && !almostEqual(feeAuto, fee)) {
+          warnings.push(text("warnFeeMismatch"));
+        }
+
+        return {
+          id: item.id,
+          name: item.name,
+          current: current,
+          carryover: carryover,
+          pending: pending,
+          deductionQuota: deductionQuota,
+          deduction: deduction,
+          remaining: remaining,
+          settlementUnit: settlementUnit,
+          settled: settled,
+          carryForward: carryForward,
+          rate: rate,
+          fee: fee,
+          warnings: warnings
+        };
+      }
+
+      function calculateSummary(items) {
+        return items.reduce(function (summary, item) {
+          summary.itemCount += 1;
+          summary.current = roundValue(summary.current + item.current);
+          summary.carryover = roundValue(summary.carryover + item.carryover);
+          summary.pending = roundValue(summary.pending + item.pending);
+          summary.deductionQuota = roundValue(summary.deductionQuota + item.deductionQuota);
+          summary.deduction = roundValue(summary.deduction + item.deduction);
+          summary.remaining = roundValue(summary.remaining + item.remaining);
+          summary.settled = roundValue(summary.settled + item.settled);
+          summary.carryForward = roundValue(summary.carryForward + item.carryForward);
+          summary.fee = roundValue(summary.fee + item.fee);
+          summary.warningCount += item.warnings.length;
+          return summary;
+        }, {
+          itemCount: 0,
+          current: 0,
+          carryover: 0,
+          pending: 0,
+          deductionQuota: 0,
+          deduction: 0,
+          remaining: 0,
+          settled: 0,
+          carryForward: 0,
+          fee: 0,
+          warningCount: 0
+        });
+      }
+
+      function buildConfirmationData(summary, calculatedItems) {
+        const confirmation = state.confirmation || {};
+        const taxRateValue = nonNegative(confirmation.taxRate);
+        const taxRateDecimal = taxRateValue / 100;
+        const totalAmount = roundMoney(summary.fee);
+        const preTaxAmount = taxRateDecimal > 0 ? roundMoney(totalAmount / (1 + taxRateDecimal)) : totalAmount;
+        const taxAmount = roundMoney(totalAmount - preTaxAmount);
+        const serviceStart = parseDateValue(confirmation.serviceStart);
+        const serviceEnd = parseDateValue(confirmation.serviceEnd);
+        const partyADate = parseDateValue(confirmation.partyADate);
+        const partyBDate = parseDateValue(confirmation.partyBDate);
+        const noteParagraphs = buildNoteParagraphs(confirmation.otherNotes);
+        const itemSentences = calculatedItems.map(function (item) {
+          return buildItemFeeSentence(item.name || text("unnamed"), item.fee);
+        }).join("");
+
+        return {
+          number: confirmation.number || "",
+          contractYear: confirmation.contractYear || "",
+          contractName: confirmation.contractName || state.brokerName || text("noBroker"),
+          serviceStart: serviceStart,
+          serviceEnd: serviceEnd,
+          taxRateValue: taxRateValue,
+          taxRateText: formatPercent(taxRateValue),
+          totalAmount: totalAmount,
+          totalAmountText: formatMoney(totalAmount, false),
+          totalAmountUpper: numberToChineseCurrency(totalAmount),
+          preTaxAmount: preTaxAmount,
+          taxAmount: taxAmount,
+          itemSentences: itemSentences,
+          partyAFull: confirmation.partyAFull || state.brokerName || text("noBroker"),
+          partyBFull: confirmation.partyBFull || text("samplePartyBFull"),
+          partyAOwner: confirmation.partyAOwner || "",
+          partyAContact: confirmation.partyAContact || "",
+          partyADate: partyADate,
+          partyBOwner: confirmation.partyBOwner || "",
+          partyBContact: confirmation.partyBContact || "",
+          partyBDate: partyBDate,
+          noteParagraphs: noteParagraphs.length ? noteParagraphs : getDefaultConfirmationNotes()
+        };
+      }
+
+      function buildConfirmationMarkup(data) {
+        const start = formatBracketDate(data.serviceStart);
+        const end = formatBracketDate(data.serviceEnd);
+        const noteHtml = [
+          '<ol class="confirm-notes">',
+          data.noteParagraphs.map(function (line) {
+            return "<li>" + escapeHtml(line) + "</li>";
+          }).join(""),
+          "</ol>"
+        ].join("");
+
+        const partyASignHtml = [
+          '<div class="confirm-sign-pane">',
+            '<p class="confirm-sign-head">&#30002;&#26041;&#65306;' + escapeHtml(data.partyAFull) + '</p>',
+            '<div class="confirm-sign-stamp-space"></div>',
+            '<p class="confirm-sign-stamp">(&#30422;&#31456;)</p>',
+            '<div class="confirm-sign-meta">',
+              '<p>&#30002;&#26041;&#39033;&#30446;&#36127;&#36131;&#20154;&#65306;' + escapeHtml(data.partyAOwner || "") + '</p>',
+              '<p>&#32852;&#31995;&#26041;&#24335;&#65306;' + escapeHtml(data.partyAContact || "") + '</p>',
+              '<p>&#26085;&#26399;&#65306;' + escapeHtml(formatDateCN(data.partyADate)) + '</p>',
+            '</div>',
+          '</div>'
+        ].join("");
+
+        const partyBSignHtml = [
+          '<div class="confirm-sign-pane">',
+            '<p class="confirm-sign-head">&#20057;&#26041;&#65306;' + escapeHtml(data.partyBFull) + '</p>',
+            '<div class="confirm-sign-stamp-space"></div>',
+            '<p class="confirm-sign-stamp">(&#30422;&#31456;)</p>',
+            '<div class="confirm-sign-meta">',
+              '<p>&#20057;&#26041;&#39033;&#30446;&#36127;&#36131;&#20154;&#65306;' + escapeHtml(data.partyBOwner || "") + '</p>',
+              '<p>&#32852;&#31995;&#26041;&#24335;&#65306;' + escapeHtml(data.partyBContact || "") + '</p>',
+              '<p>&#26085;&#26399;&#65306;' + escapeHtml(formatDateCN(data.partyBDate)) + '</p>',
+            '</div>',
+          '</div>'
+        ].join("");
+
+        return [
+          '<div class="confirm-page">',
+            '<div class="confirm-title">&#31639;&#27861;&#26381;&#21153;&#36153;&#29992;&#30830;&#35748;&#21333;</div>',
+            '<div class="confirm-no">&#32534;&#21495;&#65306;&#12304;' + escapeHtml(data.number || "           ") + '&#12305;</div>',
+            '<p class="confirm-line">&#30002;&#26041;&#65306;' + escapeHtml(data.partyAFull) + '(&#20197;&#19979;&#31616;&#31216;&#8220;&#30002;&#26041;&#8221;)</p>',
+            '<p class="confirm-line">&#20057;&#26041;&#65306;' + escapeHtml(data.partyBFull) + '(&#20197;&#19979;&#31616;&#31216;&#8220;&#20057;&#26041;&#8221;)</p>',
+            '<p class="confirm-paragraph">&#30002;&#20057;&#21452;&#26041;&#20110; ' + escapeHtml(data.contractYear || "____") + ' &#24180;&#31614;&#35746;&#30340;&#12298;' + escapeHtml(data.contractName) + '&#12299;,&#26681;&#25454;&#35813;&#21512;&#21516;&#65292;&#30002;&#20057;&#21452;&#26041;&#30830;&#35748;&#65306;</p>',
+            '<table class="confirm-table">',
+              '<colgroup>',
+                '<col style="width:15.6%;">',
+                '<col style="width:42.2%;">',
+                '<col style="width:42.2%;">',
+              '</colgroup>',
+              '<tr><td colspan="3" class="merged-title">&#20184;&#27454;&#26126;&#32454;</td></tr>',
+              '<tr>',
+                '<td colspan="3" class="confirm-detail">',
+                  '<p>&#30002;&#20057;&#21452;&#26041;&#21516;&#24847;&#65292;&#31639;&#27861;&#26381;&#21153;&#33258;&#12304;' + start.year + '&#12305;&#24180;&#12304;' + start.month + '&#12305;&#26376;&#12304;' + start.day + '&#12305;&#26085;&#33267;&#12304;' + end.year + '&#12305;&#24180;&#12304;' + end.month + '&#12305;&#26376;&#12304;' + end.day + '&#12305;&#26085;&#65292;&#30002;&#26041;&#38656;&#21521;&#20057;&#26041;&#25903;&#20184;&#31639;&#27861;&#26381;&#21153;&#36153;(&#21547;&#31246;)&#24635;&#37329;&#39069;&#20026;&#20154;&#27665;&#24065;&#12304;<span class="confirm-em">' + escapeHtml(data.totalAmountText) + '</span>&#12305;&#20803;(&#22823;&#20889;&#65306;&#12304;<span class="confirm-em">' + escapeHtml(data.totalAmountUpper) + '</span>&#12305;),&#20854;&#20013;&#26410;&#21547;&#31246;&#37329;&#39069;&#20154;&#27665;&#24065;&#12304;' + escapeHtml(formatMoney(data.preTaxAmount, true)) + '&#12305;&#20803;&#65292;&#31246;&#29575;&#20026;&#65306;&#12304;' + escapeHtml(data.taxRateText) + '%&#12305;&#65292;&#31246;&#39069;&#20026;&#20154;&#27665;&#24065;&#12304;' + escapeHtml(formatMoney(data.taxAmount, true)) + '&#12305;&#20803;&#12290;</p>',
+                  '<p>&#20854;&#20013;&#65306;' + data.itemSentences + '</p>',
+                  '<p>&#20057;&#26041;&#22768;&#26126;&#20855;&#26377;&#22686;&#20540;&#31246;&#19968;&#33324;&#32435;&#31246;&#20154;&#36164;&#36136;&#65292;&#24182;&#21516;&#24847;&#21521;&#30002;&#26041;&#24320;&#20855;&#22686;&#20540;&#31246;&#19987;&#29992;&#21457;&#31080;&#32467;&#31639;&#27454;&#39033;&#65292;&#36866;&#29992;&#31246;&#29575;&#20026;&#12304;' + escapeHtml(formatPercent(data.taxRateValue)) + '&#12305;%&#12290;</p>',
+                '</td>',
+              '</tr>',
+              '<tr>',
+                '<td colspan="3" class="confirm-sign-shell">',
+                  '<div class="confirm-sign-grid">',
+                    partyASignHtml,
+                    partyBSignHtml,
+                  '</div>',
+                '</td>',
+              '</tr>',
+              '<tr>',
+                '<td class="confirm-other-label">&#20854;&#20182;&#35828;&#26126;:</td>',
+                '<td colspan="2" class="confirm-other-text">' + noteHtml + '</td>',
+              '</tr>',
+            '</table>',
+          '</div>'
+        ].join("");
+      }
+
+      function buildItemFeeSentence(name, fee) {
+        return escapeHtml(name) + '&#26381;&#21153;&#36153;&#20026;&#65306;&#12304;' + escapeHtml(formatMoney(fee, false)) + '&#12305;&#20803;&#65288;&#22823;&#20889;&#65306;&#12304;' + escapeHtml(numberToChineseCurrency(fee)) + '&#12305;&#65289;&#12290;';
+      }
+
+      function getDefaultConfirmationNotes() {
+        return [
+          '&#30830;&#35748;&#21333;&#26159;&#31639;&#27861;&#26381;&#21153;&#21512;&#21516;&#22312;&#24212;&#20184;&#36153;&#29992;&#19978;&#30340;&#30830;&#35748;&#65292;&#20854;&#20182;&#20107;&#39033;&#20197;&#21512;&#21516;&#20026;&#20934;&#12290;',
+          '&#26412;&#30830;&#35748;&#21333;&#19968;&#24335;&#36144;&#20221;&#65292;&#33258;&#30002;&#20057;&#21452;&#26041;&#30422;&#31456;&#21518;&#29983;&#25928;&#65307;&#30002;&#20057;&#21452;&#26041;&#21508;&#25191;&#22777;&#20221;&#65292;&#27599;&#20221;&#20855;&#26377;&#21516;&#31561;&#27861;&#24459;&#25928;&#21147;&#12290;'
+        ].map(function (line) {
+          const textarea = document.createElement("textarea");
+          textarea.innerHTML = line;
+          return textarea.value;
+        });
+      }
+
+      function buildNoteParagraphs(textValue) {
+        return String(textValue || "")
+          .split(/\r?\n/)
+          .map(function (line) {
+            return line.replace(/^\s*\d+\s*[、.．]\s*/, "").trim();
+          })
+          .filter(Boolean);
+      }
+
+      function formatMoney(value, fixedTwo) {
+        const rounded = fixedTwo ? roundMoney(value) : roundMoney(value);
+        return rounded.toLocaleString("zh-CN", {
+          minimumFractionDigits: fixedTwo ? 2 : (Math.abs(rounded % 1) > 0.000001 ? 2 : 0),
+          maximumFractionDigits: fixedTwo ? 2 : 2
+        });
+      }
+
+      function formatPercent(value) {
+        const rounded = roundMoney(value);
+        return rounded.toLocaleString("zh-CN", {
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function roundMoney(value) {
+        return Math.round((toNumber(value) + Number.EPSILON) * 100) / 100;
+      }
+
+      function parseDateValue(value) {
+        if (!value) {
+          return null;
+        }
+        const parts = String(value).split("-");
+        if (parts.length !== 3) {
+          return null;
+        }
+        return {
+          year: parts[0],
+          month: String(Number(parts[1])),
+          day: String(Number(parts[2]))
+        };
+      }
+
+      function formatBracketDate(dateValue) {
+        return dateValue || { year: "    ", month: "  ", day: "  " };
+      }
+
+      function formatDateCN(dateValue) {
+        if (!dateValue) {
+          return "";
+        }
+        return dateValue.year + " \u5e74 " + dateValue.month + " \u6708 " + dateValue.day + " \u65e5";
+      }
+
+      function numberToChineseCurrency(value) {
+        const digits = ["\u96f6", "\u58f9", "\u8d30", "\u53c1", "\u8086", "\u4f0d", "\u9646", "\u67d2", "\u634c", "\u7396"];
+        const units = ["", "\u62fe", "\u4f70", "\u4edf"];
+        const groupUnits = ["", "\u4e07", "\u4ebf", "\u5146"];
+        const amount = roundMoney(nonNegative(value));
+
+        if (almostEqual(amount, 0)) {
+          return "\u96f6\u5706\u6574";
+        }
+
+        const integerPart = Math.floor(amount);
+        const decimalPart = Math.round((amount - integerPart) * 100);
+        const groups = [];
+        let integerString = String(integerPart);
+
+        while (integerString.length > 0) {
+          groups.unshift(integerString.slice(-4));
+          integerString = integerString.slice(0, -4);
+        }
+
+        let result = "";
+
+        groups.forEach(function (group, groupIndex) {
+          const padded = group.padStart(4, "0");
+          let groupText = "";
+          let zeroPending = false;
+
+          for (let i = 0; i < padded.length; i += 1) {
+            const num = Number(padded.charAt(i));
+            const unitIndex = padded.length - i - 1;
+            if (num === 0) {
+              zeroPending = groupText !== "";
+            } else {
+              if (zeroPending) {
+                groupText += digits[0];
+                zeroPending = false;
+              }
+              groupText += digits[num] + units[unitIndex];
+            }
+          }
+
+          if (groupText) {
+            result += groupText + groupUnits[groups.length - groupIndex - 1];
+          } else if (result && groupIndex < groups.length - 1 && groups[groupIndex + 1] !== "0000" && !result.endsWith(digits[0])) {
+            result += digits[0];
+          }
+        });
+
+        result = result
+          .replace(/\u96f6+/g, "\u96f6")
+          .replace(/\u96f6(\u4e07|\u4ebf|\u5146)/g, "$1")
+          .replace(/\u4ebf\u4e07/g, "\u4ebf")
+          .replace(/\u96f6$/g, "") + "\u5706";
+
+        if (decimalPart === 0) {
+          return result + "\u6574";
+        }
+
+        const jiao = Math.floor(decimalPart / 10);
+        const fen = decimalPart % 10;
+        if (jiao > 0) {
+          result += digits[jiao] + "\u89d2";
+        } else if (fen > 0) {
+          result += digits[0];
+        }
+        if (fen > 0) {
+          result += digits[fen] + "\u5206";
+        }
+        return result;
+      }
+
+      function exportConfirmationDoc() {
+        const confirmData = buildConfirmationData(calculateSummary(lastCalculated), lastCalculated);
+        const html = buildWordConfirmationDocument(confirmData);
+        const blob = new Blob(["\ufeff", html], { type: "application/msword;charset=utf-8;" });
+        const link = document.createElement("a");
+        const fileName = [
+          sanitizeFileName(state.brokerName || text("title")),
+          sanitizeFileName(state.period || text("period")),
+          "\u7b97\u6cd5\u670d\u52a1\u8d39\u7528\u786e\u8ba4\u5355.doc"
+        ].join("_");
+
+        link.href = URL.createObjectURL(blob);
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(link.href);
+
+        setStatus(text("statusConfirmExport") + fileName, "ok");
+      }
+
+      function printConfirmation() {
+        const confirmData = buildConfirmationData(calculateSummary(lastCalculated), lastCalculated);
+        const printWindow = window.open("", "_blank");
+        if (!printWindow) {
+          setStatus("\u8bf7\u5141\u8bb8\u5f39\u7a97\u540e\u518d\u6253\u5370\u786e\u8ba4\u5355\u3002", "warn");
+          return;
+        }
+        printWindow.document.open();
+        printWindow.document.write(buildConfirmationDocument(confirmData));
+        printWindow.document.close();
+        printWindow.focus();
+        printWindow.onload = function () {
+          printWindow.print();
+        };
+      }
+
+      function buildWordConfirmationDocument(confirmData) {
+        return [
+          "<!DOCTYPE html>",
+          '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" lang="zh-CN">',
+          "<head>",
+            '<meta charset="UTF-8">',
+            "<title>\u7b97\u6cd5\u670d\u52a1\u8d39\u7528\u786e\u8ba4\u5355</title>",
+            '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->',
+            "<style>",
+              "@page WordSection1{size:595.3pt 841.9pt;margin:42pt 36pt 38pt 36pt;}",
+              "div.WordSection1{page:WordSection1;}",
+              "body{margin:0;padding:1pt 0 0;background:#fff;font-family:SimSun,'Songti SC','宋体',serif;color:#111;}",
+              ".WordSection1{width:100%;line-height:150%;mso-line-height-rule:at-least;}",
+              ".word-title{margin:0 0 16pt;text-align:center;font-size:21pt;line-height:30pt;mso-line-height-rule:at-least;font-weight:700;letter-spacing:1pt;}",
+              ".word-no,.word-line,.word-paragraph{margin:0 0 8pt;font-size:11pt;line-height:19pt;mso-line-height-rule:at-least;}",
+              ".word-no{text-align:center;margin-bottom:12pt;}",
+              ".word-paragraph{text-indent:22pt;text-align:justify;}",
+              ".word-confirm-table{width:100%;margin-top:12pt;border-collapse:collapse;table-layout:fixed;border:1pt solid #000;}",
+              ".word-confirm-table td{border:1pt solid #000;padding:8pt 10pt;vertical-align:top;font-size:11pt;line-height:19pt;mso-line-height-rule:at-least;text-align:left;word-break:normal;}",
+              ".word-confirm-table .merged-title{padding:9pt 10pt;text-align:center;font-size:12pt;line-height:22pt;mso-line-height-rule:at-least;font-weight:700;letter-spacing:1pt;}",
+              ".word-detail p,.word-notes li{margin:0 0 8pt;text-align:justify;line-height:19pt;mso-line-height-rule:at-least;}",
+              ".word-detail p{text-indent:22pt;}",
+              ".word-notes{margin:0;padding-left:18pt;}",
+              ".word-notes li{padding-left:2pt;}",
+              ".word-em{font-weight:700;}",
+              ".word-sign-shell{padding:0 !important;}",
+              ".word-sign-table{width:100%;border-collapse:collapse;table-layout:fixed;}",
+              ".word-sign-table td{border:0;padding:10pt 10pt 12pt;vertical-align:top;height:184pt;}",
+              ".word-sign-table td+td{border-left:1pt solid #000;}",
+              ".word-sign-head,.word-sign-stamp,.word-sign-meta p{margin:0;font-size:11pt;line-height:19pt;mso-line-height-rule:at-least;}",
+              ".word-sign-gap-top{height:56pt;}",
+              ".word-sign-gap-bottom{height:30pt;}",
+              ".word-sign-meta p{margin-bottom:12pt;}",
+              ".word-sign-meta p:last-child{margin-bottom:0;}",
+              ".word-other-label{width:15.6%;white-space:nowrap;}",
+            "</style>",
+          "</head>",
+          "<body>",
+            buildWordConfirmationMarkup(confirmData),
+          "</body>",
+          "</html>"
+        ].join("");
+      }
+
+      function buildConfirmationDocument(confirmData) {
+        return [
+          "<!DOCTYPE html>",
+          '<html lang="zh-CN">',
+          "<head>",
+            '<meta charset="UTF-8">',
+            "<title>\u7b97\u6cd5\u670d\u52a1\u8d39\u7528\u786e\u8ba4\u5355</title>",
+            "<style>",
+              "body{margin:0;padding:0;background:#fff;font-family:FangSong,STFangsong,SimSun,serif;}",
+              ".confirm-page{width:210mm;min-height:297mm;margin:0 auto;padding:20mm 18mm 18mm;background:#fff;color:#111;line-height:2;overflow:hidden;}",
+              ".confirm-title{margin:0 0 20px;text-align:center;font-size:23pt;font-weight:700;letter-spacing:1px;}",
+              ".confirm-no,.confirm-line,.confirm-paragraph{margin:0 0 10px;font-size:12pt;}",
+              ".confirm-no{text-align:center;margin-bottom:16px;}",
+              ".confirm-paragraph{text-indent:2em;text-align:justify;line-height:2;}",
+              ".confirm-table{width:100%;margin-top:16px;border-collapse:collapse;table-layout:fixed;min-width:0;border:1px solid #000;}",
+              ".confirm-table td{border:1px solid #000;vertical-align:top;font-size:12pt;padding:11px 14px;text-align:left;white-space:normal;}",
+              ".confirm-table .merged-title{padding:12px 14px;text-align:center;font-weight:700;font-size:13pt;letter-spacing:.08em;}",
+              ".confirm-detail p,.confirm-other-text p,.confirm-notes li{margin:0 0 10px;text-align:justify;text-indent:2em;line-height:2;}",
+              ".confirm-detail p:last-child,.confirm-other-text p:last-child,.confirm-notes li:last-child{margin-bottom:0;}",
+              ".confirm-em{font-weight:700;}",
+              ".confirm-sign-shell{padding:0 !important;}",
+              ".confirm-sign-grid{display:grid;grid-template-columns:1fr 1fr;min-height:330px;}",
+              ".confirm-sign-pane{min-height:330px;padding:14px 14px 18px;display:flex;flex-direction:column;}",
+              ".confirm-sign-pane+.confirm-sign-pane{border-left:1px solid #000;}",
+              ".confirm-sign-head,.confirm-sign-stamp,.confirm-sign-meta p{margin:0;font-size:12pt;}",
+              ".confirm-sign-stamp-space{min-height:66px;flex:1 1 auto;}",
+              ".confirm-sign-stamp{margin-bottom:56px;}",
+              ".confirm-sign-meta{margin-top:auto;}",
+              ".confirm-sign-meta p{margin-bottom:18px;}",
+              ".confirm-sign-meta p:last-child{margin-bottom:0;}",
+              ".confirm-other-label{width:15.6%;text-align:left;vertical-align:top;white-space:nowrap;}",
+              ".confirm-other-text{min-height:150px;}",
+              ".confirm-notes{margin:0;padding-left:1.65em;}",
+              ".confirm-notes li{text-indent:0;padding-left:.25em;}",
+            "</style>",
+          "</head>",
+          "<body>",
+            buildConfirmationMarkup(confirmData),
+          "</body>",
+          "</html>"
+        ].join("");
+      }
+
+      function buildWordConfirmationMarkup(data) {
+        const start = formatBracketDate(data.serviceStart);
+        const end = formatBracketDate(data.serviceEnd);
+        const noteHtml = [
+          '<ol class="word-notes">',
+          data.noteParagraphs.map(function (line) {
+            return "<li>" + escapeHtml(line) + "</li>";
+          }).join(""),
+          "</ol>"
+        ].join("");
+
+        return [
+          '<div class="WordSection1">',
+            '<p class="word-title">&#31639;&#27861;&#26381;&#21153;&#36153;&#29992;&#30830;&#35748;&#21333;</p>',
+            '<p class="word-no">&#32534;&#21495;&#65306;&#12304;' + escapeHtml(data.number || "           ") + '&#12305;</p>',
+            '<p class="word-line">&#30002;&#26041;&#65306;' + escapeHtml(data.partyAFull) + '(&#20197;&#19979;&#31616;&#31216;&#8220;&#30002;&#26041;&#8221;)</p>',
+            '<p class="word-line">&#20057;&#26041;&#65306;' + escapeHtml(data.partyBFull) + '(&#20197;&#19979;&#31616;&#31216;&#8220;&#20057;&#26041;&#8221;)</p>',
+            '<p class="word-paragraph">&#30002;&#20057;&#21452;&#26041;&#20110; ' + escapeHtml(data.contractYear || "____") + ' &#24180;&#31614;&#35746;&#30340;&#12298;' + escapeHtml(data.contractName) + '&#12299;,&#26681;&#25454;&#35813;&#21512;&#21516;&#65292;&#30002;&#20057;&#21452;&#26041;&#30830;&#35748;&#65306;</p>',
+            '<table class="word-confirm-table">',
+              '<colgroup>',
+                '<col style="width:15.6%;">',
+                '<col style="width:42.2%;">',
+                '<col style="width:42.2%;">',
+              '</colgroup>',
+              '<tr><td colspan="3" class="merged-title">&#20184;&#27454;&#26126;&#32454;</td></tr>',
+              '<tr>',
+                '<td colspan="3" class="word-detail">',
+                  '<p>&#30002;&#20057;&#21452;&#26041;&#21516;&#24847;&#65292;&#31639;&#27861;&#26381;&#21153;&#33258;&#12304;' + start.year + '&#12305;&#24180;&#12304;' + start.month + '&#12305;&#26376;&#12304;' + start.day + '&#12305;&#26085;&#33267;&#12304;' + end.year + '&#12305;&#24180;&#12304;' + end.month + '&#12305;&#26376;&#12304;' + end.day + '&#12305;&#26085;&#65292;&#30002;&#26041;&#38656;&#21521;&#20057;&#26041;&#25903;&#20184;&#31639;&#27861;&#26381;&#21153;&#36153;(&#21547;&#31246;)&#24635;&#37329;&#39069;&#20026;&#20154;&#27665;&#24065;&#12304;<span class="word-em">' + escapeHtml(data.totalAmountText) + '</span>&#12305;&#20803;(&#22823;&#20889;&#65306;&#12304;<span class="word-em">' + escapeHtml(data.totalAmountUpper) + '</span>&#12305;),&#20854;&#20013;&#26410;&#21547;&#31246;&#37329;&#39069;&#20154;&#27665;&#24065;&#12304;' + escapeHtml(formatMoney(data.preTaxAmount, true)) + '&#12305;&#20803;&#65292;&#31246;&#29575;&#20026;&#65306;&#12304;' + escapeHtml(data.taxRateText) + '%&#12305;&#65292;&#31246;&#39069;&#20026;&#20154;&#27665;&#24065;&#12304;' + escapeHtml(formatMoney(data.taxAmount, true)) + '&#12305;&#20803;&#12290;</p>',
+                  '<p>&#20854;&#20013;&#65306;' + data.itemSentences + '</p>',
+                  '<p>&#20057;&#26041;&#22768;&#26126;&#20855;&#26377;&#22686;&#20540;&#31246;&#19968;&#33324;&#32435;&#31246;&#20154;&#36164;&#36136;&#65292;&#24182;&#21516;&#24847;&#21521;&#30002;&#26041;&#24320;&#20855;&#22686;&#20540;&#31246;&#19987;&#29992;&#21457;&#31080;&#32467;&#31639;&#27454;&#39033;&#65292;&#36866;&#29992;&#31246;&#29575;&#20026;&#12304;' + escapeHtml(formatPercent(data.taxRateValue)) + '&#12305;%&#12290;</p>',
+                '</td>',
+              '</tr>',
+              '<tr>',
+                '<td colspan="3" class="word-sign-shell">',
+                  '<table class="word-sign-table">',
+                    '<tr>',
+                      '<td>',
+                        '<p class="word-sign-head">&#30002;&#26041;&#65306;' + escapeHtml(data.partyAFull) + '</p>',
+                        '<div class="word-sign-gap-top"></div>',
+                        '<p class="word-sign-stamp">(&#30422;&#31456;)</p>',
+                        '<div class="word-sign-gap-bottom"></div>',
+                        '<div class="word-sign-meta">',
+                          '<p>&#30002;&#26041;&#39033;&#30446;&#36127;&#36131;&#20154;&#65306;' + escapeHtml(data.partyAOwner || "") + '</p>',
+                          '<p>&#32852;&#31995;&#26041;&#24335;&#65306;' + escapeHtml(data.partyAContact || "") + '</p>',
+                          '<p>&#26085;&#26399;&#65306;' + escapeHtml(formatDateCN(data.partyADate)) + '</p>',
+                        '</div>',
+                      '</td>',
+                      '<td>',
+                        '<p class="word-sign-head">&#20057;&#26041;&#65306;' + escapeHtml(data.partyBFull) + '</p>',
+                        '<div class="word-sign-gap-top"></div>',
+                        '<p class="word-sign-stamp">(&#30422;&#31456;)</p>',
+                        '<div class="word-sign-gap-bottom"></div>',
+                        '<div class="word-sign-meta">',
+                          '<p>&#20057;&#26041;&#39033;&#30446;&#36127;&#36131;&#20154;&#65306;' + escapeHtml(data.partyBOwner || "") + '</p>',
+                          '<p>&#32852;&#31995;&#26041;&#24335;&#65306;' + escapeHtml(data.partyBContact || "") + '</p>',
+                          '<p>&#26085;&#26399;&#65306;' + escapeHtml(formatDateCN(data.partyBDate)) + '</p>',
+                        '</div>',
+                      '</td>',
+                    '</tr>',
+                  '</table>',
+                '</td>',
+              '</tr>',
+              '<tr>',
+                '<td class="word-other-label">&#20854;&#20182;&#35828;&#26126;:</td>',
+                '<td colspan="2">' + noteHtml + '</td>',
+              '</tr>',
+            '</table>',
+          '</div>'
+        ].join("");
+      }
+
+      function buildWordConfirmationDocument(confirmData) {
+        return [
+          "<!DOCTYPE html>",
+          '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" lang="zh-CN">',
+          "<head>",
+            '<meta charset="UTF-8">',
+            "<title>\u7b97\u6cd5\u670d\u52a1\u8d39\u7528\u786e\u8ba4\u5355</title>",
+            '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->',
+            "<style>",
+              "@page WordSection1{size:595.3pt 841.9pt;margin:72pt 90pt 72pt 90pt;layout-grid:15.6pt;}",
+              "div.WordSection1{page:WordSection1;}",
+              "body{margin:0;padding:0;background:#fff;font-family:SimSun,'Songti SC','宋体',serif;color:#111;word-wrap:break-word;text-justify-trim:punctuation;}",
+              ".WordSection1{width:100%;layout-grid:15.6pt;}",
+              ".word-title{margin:3.25pt 0 0;text-align:center;font-size:10.5pt;line-height:125%;mso-line-height-rule:at-least;font-family:FangSong,'仿宋',serif;font-weight:700;letter-spacing:.15pt;}",
+              ".word-blank{margin:0;font-size:12pt;line-height:186%;mso-line-height-rule:at-least;font-family:FangSong,'仿宋',serif;}",
+              ".word-no{margin:3.25pt 0 0 130.75pt;font-size:12pt;line-height:125%;mso-line-height-rule:at-least;font-family:FangSong,'仿宋',serif;letter-spacing:.1pt;}",
+              ".word-line{margin:3.25pt 0 0;font-size:12pt;line-height:125%;mso-line-height-rule:at-least;font-family:FangSong,'仿宋',serif;letter-spacing:.5pt;}",
+              ".word-paragraph{margin:3.55pt 0 0;font-size:12pt;line-height:125%;mso-line-height-rule:at-least;font-family:FangSong,'仿宋',serif;letter-spacing:.35pt;}",
+              ".word-confirm-table{width:413.25pt;margin:6pt 0 0 1.25pt;border-collapse:collapse;border:none;table-layout:fixed;}",
+              ".word-confirm-table td{border:1pt solid #000;padding:0;vertical-align:top;text-align:left;word-break:break-word;}",
+              ".word-table-title{margin:4.7pt 0 0 162.25pt;font-size:11pt;line-height:125%;mso-line-height-rule:at-least;font-family:SimSun,'宋体',serif;letter-spacing:.15pt;}",
+              ".word-detail p{margin:3.55pt 21.7pt 0 0;font-size:12pt;line-height:125%;mso-line-height-rule:at-least;font-family:FangSong,'仿宋',serif;letter-spacing:-.05pt;text-indent:23.8pt;}",
+              ".word-em{font-weight:700;}",
+              ".word-sign-head-left{margin:.65pt 44.7pt 0 .75pt;font-size:12pt;line-height:125%;mso-line-height-rule:at-least;font-family:SimSun,'宋体',serif;letter-spacing:.1pt;}",
+              ".word-sign-head-right{margin:.65pt 32.7pt 0 .25pt;font-size:12pt;line-height:125%;mso-line-height-rule:at-least;font-family:SimSun,'宋体',serif;letter-spacing:.1pt;}",
+              ".word-sign-empty-left{margin:.65pt 44.7pt 0 .75pt;font-size:12pt;line-height:125%;mso-line-height-rule:at-least;font-family:SimSun,'宋体',serif;}",
+              ".word-sign-empty-right{margin:.65pt 32.7pt 0 .25pt;font-size:12pt;line-height:125%;mso-line-height-rule:at-least;font-family:SimSun,'宋体',serif;}",
+              ".word-sign-meta-left{margin:4.4pt 0 0 .75pt;font-size:12pt;line-height:150%;mso-line-height-rule:at-least;font-family:SimSun,'宋体',serif;letter-spacing:-.05pt;}",
+              ".word-sign-meta-left.tight{margin-top:3.6pt;}",
+              ".word-sign-meta-right{margin:3.35pt 0 0 .25pt;font-size:12pt;line-height:150%;mso-line-height-rule:at-least;font-family:SimSun,'宋体',serif;letter-spacing:-.05pt;}",
+              ".word-sign-meta-right.tight{margin-top:3.55pt;}",
+              ".word-other-blank{margin:0;font-size:12pt;line-height:120%;mso-line-height-rule:at-least;font-family:SimSun,'宋体',serif;}",
+              ".word-other-title{margin:3.6pt 0 0 .75pt;font-size:12pt;line-height:125%;mso-line-height-rule:at-least;font-family:SimSun,'宋体',serif;letter-spacing:.25pt;}",
+              ".word-note-line{margin:3.55pt 0 0;font-size:12pt;line-height:125%;mso-line-height-rule:at-least;font-family:SimSun,'宋体',serif;letter-spacing:-.05pt;}",
+            "</style>",
+          "</head>",
+          "<body>",
+            buildWordConfirmationMarkup(confirmData),
+          "</body>",
+          "</html>"
+        ].join("");
+      }
+
+      function buildWordConfirmationMarkup(data) {
+        const start = formatBracketDate(data.serviceStart);
+        const end = formatBracketDate(data.serviceEnd);
+        const noteOne = data.noteParagraphs[0] || "";
+        const noteTwo = data.noteParagraphs[1] || "";
+
+        return [
+          '<div class="WordSection1">',
+            '<p class="word-title">&#31639;&#27861;&#26381;&#21153;&#36153;&#29992;&#30830;&#35748;&#21333;</p>',
+            '<p class="word-blank">&nbsp;</p>',
+            '<p class="word-no">&#32534;&#21495;&#65306;&#12304;' + escapeHtml(data.number || "           ") + '&#12305;</p>',
+            '<p class="word-line">&#30002;&#26041;&#65306;' + escapeHtml(data.partyAFull) + '(&#20197;&#19979;&#31616;&#31216;&#8220;&#30002;&#26041;&#8221;)</p>',
+            '<p class="word-paragraph">&#20057;&#26041;&#65306;' + escapeHtml(data.partyBFull) + '(&#20197;&#19979;&#31616;&#31216;&#8220;&#20057;&#26041;&#8221;)<br>&#30002;&#20057;&#21452;&#26041;&#20110; ' + escapeHtml(data.contractYear || "____") + ' &#24180;&#31614;&#35746;&#30340;&#12298;' + escapeHtml(data.contractName) + '&#12299;,&#26681;&#25454;&#35813;&#21512;&#21516;&#65292;&#30002;&#20057;&#21452;&#26041;&#30830;&#35748;&#65306;</p>',
+            '<p class="word-blank" style="font-size:1pt;line-height:32%">&nbsp;</p>',
+            '<table class="word-confirm-table">',
+              '<colgroup>',
+                '<col style="width:64.35pt;">',
+                '<col style="width:135.9pt;">',
+                '<col style="width:213pt;">',
+              '</colgroup>',
+              '<tr style="height:20.25pt"><td colspan="3"><p class="word-table-title">&#20184;&#27454;&#26126;&#32454;</p></td></tr>',
+              '<tr>',
+                '<td colspan="3" style="height:182pt">',
+                  '<div class="word-detail">',
+                    '<p>&#30002;&#20057;&#21452;&#26041;&#21516;&#24847;&#65292;&#31639;&#27861;&#26381;&#21153;&#33258;&#12304;' + start.year + '&#12305;&#24180;&#12304;' + start.month + '&#12305;&#26376;&#12304;' + start.day + '&#12305;&#26085;&#33267;&#12304;' + end.year + '&#12305;&#24180;&#12304;' + end.month + '&#12305;&#26376;&#12304;' + end.day + '&#12305;&#26085;&#65292;&#30002;&#26041;&#38656;&#21521;&#20057;&#26041;&#25903;&#20184;&#31639;&#27861;&#26381;&#21153;&#36153;(&#21547;&#31246;)&#24635;&#37329;&#39069;&#20026;&#20154;&#27665;&#24065;&#12304;<span class="word-em">' + escapeHtml(data.totalAmountText) + '</span>&#12305;&#20803;(&#22823;&#20889;&#65306;&#12304;<span class="word-em">' + escapeHtml(data.totalAmountUpper) + '</span>&#12305;),&#20854;&#20013;&#26410;&#21547;&#31246;&#37329;&#39069;&#20154;&#27665;&#24065;&#12304;' + escapeHtml(formatMoney(data.preTaxAmount, true)) + '&#12305;&#20803;&#65292;&#31246;&#29575;&#20026;&#65306;&#12304;' + escapeHtml(data.taxRateText) + '%&#12305;&#65292;&#31246;&#39069;&#20026;&#20154;&#27665;&#24065;&#12304;' + escapeHtml(formatMoney(data.taxAmount, true)) + '&#12305;&#20803;&#12290;</p>',
+                    '<p>&#20854;&#20013;&#65306;' + data.itemSentences + '</p>',
+                    '<p>&#20057;&#26041;&#22768;&#26126;&#20855;&#26377;&#22686;&#20540;&#31246;&#19968;&#33324;&#32435;&#31246;&#20154;&#36164;&#36136;&#65292;&#24182;&#21516;&#24847;&#21521;&#30002;&#26041;&#24320;&#20855;&#22686;&#20540;&#31246;&#19987;&#29992;&#21457;&#31080;&#32467;&#31639;&#27454;&#39033;&#65292;&#36866;&#29992;&#31246;&#29575;&#20026;&#12304;' + escapeHtml(formatPercent(data.taxRateValue)) + '&#12305;%&#12290;</p>',
+                  '</div>',
+                '</td>',
+              '</tr>',
+              '<tr style="height:145pt">',
+                '<td colspan="2" style="width:200.25pt;border-top:none;height:145pt">',
+                  '<p class="word-sign-head-left">&#30002;&#26041;&#65306;' + escapeHtml(data.partyAFull) + '<br>&nbsp;(盖章)</p>',
+                  '<p class="word-sign-empty-left">&nbsp;</p>',
+                  '<p class="word-sign-empty-left">&nbsp;</p>',
+                  '<p class="word-sign-meta-left">&#30002;&#26041;&#39033;&#30446;&#36127;&#36131;&#20154;&#65306;' + escapeHtml(data.partyAOwner || "") + '</p>',
+                  '<p class="word-sign-meta-left tight">&#32852;&#31995;&#26041;&#24335;&#65306;' + escapeHtml(data.partyAContact || "") + '</p>',
+                  '<p class="word-sign-meta-left tight">&#26085;&#26399;&#65306;' + escapeHtml(formatDateCN(data.partyADate)) + '</p>',
+                '</td>',
+                '<td style="width:213pt;border-top:none;border-left:none;height:145pt">',
+                  '<p class="word-sign-head-right">&#20057;&#26041;&#65306;' + escapeHtml(data.partyBFull) + '<br>&nbsp;(盖章)</p>',
+                  '<p class="word-sign-empty-right">&nbsp;</p>',
+                  '<p class="word-sign-empty-right">&nbsp;</p>',
+                  '<p class="word-sign-meta-right">&#20057;&#26041;&#39033;&#30446;&#36127;&#36131;&#20154;&#65306;' + escapeHtml(data.partyBOwner || "") + '</p>',
+                  '<p class="word-sign-meta-right tight">&#32852;&#31995;&#26041;&#24335;&#65306;' + escapeHtml(data.partyBContact || "") + '</p>',
+                  '<p class="word-sign-meta-right tight">&#26085;&#26399;&#65306;' + escapeHtml(formatDateCN(data.partyBDate)) + '</p>',
+                '</td>',
+              '</tr>',
+              '<tr style="height:92pt">',
+                '<td style="width:64.35pt;border-top:none;height:92pt">',
+                  '<p class="word-other-blank">&nbsp;</p>',
+                  '<p class="word-other-blank">&nbsp;</p>',
+                  '<p class="word-other-title">&#20854;&#20182;&#35828;&#26126;:</p>',
+                '</td>',
+                '<td colspan="2" style="width:348.9pt;border-top:none;border-left:none;height:92pt">',
+                  '<p class="word-other-blank">&nbsp;</p>',
+                  '<p class="word-note-line">1&#12289;' + escapeHtml(noteOne) + '</p>',
+                  '<p class="word-note-line">2&#12289;' + escapeHtml(noteTwo) + '</p>',
+                '</td>',
+              '</tr>',
+            '</table>',
+          '</div>'
+        ].join("");
+      }
+
+      function exportExcel() {
+        const rows = lastCalculated.map(function (item) {
+          return [
+            "<tr>",
+              "<td>" + escapeHtml(item.name || text("unnamed")) + "</td>",
+              "<td>" + escapeHtml(state.period || "-") + "</td>",
+              "<td>" + formatNumber(item.current) + "</td>",
+              "<td>" + formatNumber(item.carryover) + "</td>",
+              "<td>" + formatNumber(item.pending) + "</td>",
+              "<td>" + formatNumber(item.deductionQuota) + "</td>",
+              "<td>" + formatNumber(item.deduction) + "</td>",
+              "<td>" + formatNumber(item.remaining) + "</td>",
+              "<td>" + formatNumber(item.settlementUnit) + "</td>",
+              "<td>" + formatNumber(item.settled) + "</td>",
+              "<td>" + formatNumber(item.carryForward) + "</td>",
+              "<td>" + formatRate(item.rate) + "</td>",
+              "<td>" + formatNumber(item.fee, 2) + "</td>",
+            "</tr>"
+          ].join("");
+        }).join("");
+
+        const summary = calculateSummary(lastCalculated);
+        const html = [
+          "<!DOCTYPE html>",
+          '<html lang="zh-CN">',
+          "<head>",
+            '<meta charset="UTF-8">',
+            "<style>",
+              "body{font-family:Microsoft YaHei,SimSun,sans-serif;padding:16px;color:#222;}",
+              "h1{margin:0 0 14px;font-size:20px;}",
+              "p{margin:4px 0 12px;line-height:1.6;}",
+              "table{border-collapse:collapse;width:100%;}",
+              "th,td{border:1px solid #b9c6c0;padding:8px 10px;font-size:12px;white-space:nowrap;}",
+              "th{background:#edf5f0;text-align:center;}",
+              "td{text-align:right;}",
+              "td:first-child,td:nth-child(2){text-align:left;}",
+              "tfoot td{font-weight:700;background:#f7faf8;}",
+            "</style>",
+          "</head>",
+          "<body>",
+            "<h1>" + text("reportTitle") + "</h1>",
+            "<p>" + text("brokerName") + ": " + escapeHtml(state.brokerName || text("notFilled")) + "    " + text("period") + ": " + escapeHtml(state.period || text("notFilled")) + "</p>",
+            "<p>" + text("memo") + ": " + escapeHtml(state.memo || text("noneText")) + "</p>",
+            "<table>",
+              "<thead>",
+                "<tr>",
+                  "<th>" + text("project") + "</th>",
+                  "<th>" + text("period") + "</th>",
+                  "<th>" + text("currentVolume") + "</th>",
+                  "<th>" + text("carryover") + "</th>",
+                  "<th>" + text("pending") + "</th>",
+                  "<th>" + text("deductionQuota") + "</th>",
+                  "<th>" + text("deduction") + "</th>",
+                  "<th>" + text("remaining") + "</th>",
+                  "<th>" + text("settlementUnit") + "</th>",
+                  "<th>" + text("settled") + "</th>",
+                  "<th>" + text("carryForwardLabel") + "</th>",
+                  "<th>" + text("rate") + "</th>",
+                  "<th>" + text("fee") + "</th>",
+                "</tr>",
+              "</thead>",
+              "<tbody>" + rows + "</tbody>",
+              "<tfoot>",
+                "<tr>",
+                  '<td colspan="2">' + text("total") + "</td>",
+                  "<td>" + formatNumber(summary.current) + "</td>",
+                  "<td>" + formatNumber(summary.carryover) + "</td>",
+                  "<td>" + formatNumber(summary.pending) + "</td>",
+                  "<td>" + formatNumber(summary.deductionQuota) + "</td>",
+                  "<td>" + formatNumber(summary.deduction) + "</td>",
+                  "<td>" + formatNumber(summary.remaining) + "</td>",
+                  "<td>-</td>",
+                  "<td>" + formatNumber(summary.settled) + "</td>",
+                  "<td>" + formatNumber(summary.carryForward) + "</td>",
+                  "<td>-</td>",
+                  "<td>" + formatNumber(summary.fee, 2) + "</td>",
+                "</tr>",
+              "</tfoot>",
+            "</table>",
+          "</body>",
+          "</html>"
+        ].join("");
+
+        const blob = new Blob(["\ufeff", html], { type: "application/vnd.ms-excel;charset=utf-8;" });
+        const link = document.createElement("a");
+        const fileName = [
+          sanitizeFileName(state.brokerName || text("title")),
+          sanitizeFileName(state.period || text("period")),
+          "settlement.xls"
+        ].join("_");
+
+        link.href = URL.createObjectURL(blob);
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(link.href);
+
+        setStatus(text("exportPrefix") + fileName, "ok");
+      }
+
+      function loadCustomTemplates() {
+        try {
+          const raw = window.localStorage.getItem(TEMPLATE_STORAGE_KEY);
+          if (!raw) {
+            return [];
+          }
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) {
+            return [];
+          }
+          return parsed.map(function (template) {
+            return normalizeImportedTemplate(template);
+          });
+        } catch (error) {
+          return [];
+        }
+      }
+
+      function persistCustomTemplates() {
+        try {
+          const payload = customTemplates.map(function (template) {
+            return {
+              id: template.id,
+              name: template.name,
+              description: template.description,
+              builtIn: false,
+              config: serializeConfig(template.config, false)
+            };
+          });
+          window.localStorage.setItem(TEMPLATE_STORAGE_KEY, JSON.stringify(payload));
+        } catch (error) {
+          setStatus("\u672c\u5730\u6d4f\u89c8\u5668\u672a\u80fd\u4fdd\u5b58\u6a21\u677f\uff0c\u4f46\u5f53\u524d\u64cd\u4f5c\u5df2\u5b8c\u6210\u3002", "warn");
+        }
+      }
+
+      function normalizeImportedTemplate(payload) {
+        const config = payload && payload.config ? payload.config : payload;
+        const name = payload && payload.name ? String(payload.name) : (config && config.brokerName ? String(config.brokerName) : text("templateNameFallback"));
+        const description = payload && payload.description ? String(payload.description) : buildAutoTemplateDescription(config || {});
+
+        return {
+          id: payload && payload.id ? String(payload.id) : createCustomTemplateId(),
+          name: name,
+          description: description,
+          builtIn: false,
+          config: serializeConfig(config || {}, false)
+        };
+      }
+
+      function serializeConfig(configLike, ruleOnly) {
+        const safeConfig = cloneConfig(configLike || {});
+        return {
+          brokerName: safeConfig.brokerName || "",
+          period: ruleOnly ? "" : (safeConfig.period || ""),
+          defaultUnit: toNumber(safeConfig.defaultUnit),
+          memo: safeConfig.memo || "",
+          items: (safeConfig.items || []).map(function (item) {
+            return {
+              name: item.name || "",
+              current: ruleOnly ? 0 : toNumber(item.current),
+              carryover: ruleOnly ? 0 : toNumber(item.carryover),
+              pendingMode: item.pendingMode || "auto",
+              pendingManual: ruleOnly ? 0 : toNumber(item.pendingManual),
+              deductionQuota: toNumber(item.deductionQuota),
+              deductionMode: item.deductionMode || "auto",
+              deductionManual: ruleOnly ? 0 : toNumber(item.deductionManual),
+              remainingMode: item.remainingMode || "auto",
+              remainingManual: ruleOnly ? 0 : toNumber(item.remainingManual),
+              settlementUnit: toNumber(item.settlementUnit),
+              settledMode: item.settledMode || "auto",
+              settledManual: ruleOnly ? 0 : toNumber(item.settledManual),
+              carryMode: item.carryMode || "auto",
+              carryManual: ruleOnly ? 0 : toNumber(item.carryManual),
+              rate: toNumber(item.rate),
+              feeMode: item.feeMode || "auto",
+              feeManual: ruleOnly ? 0 : toNumber(item.feeManual)
+            };
+          }),
+          confirmation: {
+            number: ruleOnly ? "" : (safeConfig.confirmation.number || ""),
+            taxRate: toNumber(safeConfig.confirmation.taxRate),
+            contractYear: safeConfig.confirmation.contractYear || "",
+            serviceStart: ruleOnly ? "" : (safeConfig.confirmation.serviceStart || ""),
+            serviceEnd: ruleOnly ? "" : (safeConfig.confirmation.serviceEnd || ""),
+            contractName: safeConfig.confirmation.contractName || "",
+            partyAFull: safeConfig.confirmation.partyAFull || "",
+            partyBFull: safeConfig.confirmation.partyBFull || "",
+            partyAOwner: safeConfig.confirmation.partyAOwner || "",
+            partyAContact: safeConfig.confirmation.partyAContact || "",
+            partyADate: ruleOnly ? "" : (safeConfig.confirmation.partyADate || ""),
+            partyBOwner: safeConfig.confirmation.partyBOwner || "",
+            partyBContact: safeConfig.confirmation.partyBContact || "",
+            partyBDate: ruleOnly ? "" : (safeConfig.confirmation.partyBDate || ""),
+            otherNotes: safeConfig.confirmation.otherNotes || ""
+          }
+        };
+      }
+
+      function downloadTextFile(content, fileName, mimeType) {
+        const blob = new Blob(["\ufeff", content], { type: mimeType });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(link.href);
+      }
+
+      function cloneConfig(config) {
+        return {
+          brokerName: config.brokerName || "",
+          period: config.period || "",
+          defaultUnit: toNumber(config.defaultUnit),
+          memo: config.memo || "",
+          items: (config.items || []).map(function (item) {
+            return createItem(item);
+          }),
+          confirmation: createConfirmation(config.confirmation)
+        };
+      }
+
+      function createConfirmation(overrides) {
+        const confirmation = {
+          number: "",
+          taxRate: 6,
+          contractYear: "",
+          serviceStart: "",
+          serviceEnd: "",
+          contractName: "",
+          partyAFull: "",
+          partyBFull: text("samplePartyBFull"),
+          partyAOwner: "",
+          partyAContact: "",
+          partyADate: "",
+          partyBOwner: "",
+          partyBContact: "",
+          partyBDate: "",
+          otherNotes: ""
+        };
+
+        if (overrides) {
+          Object.keys(overrides).forEach(function (key) {
+            confirmation[key] = overrides[key];
+          });
+        }
+
+        return confirmation;
+      }
+
+      function createItem(overrides) {
+        const item = {
+          id: "",
+          name: text("newProject"),
+          current: 0,
+          carryover: 0,
+          pendingMode: "auto",
+          pendingManual: 0,
+          deductionQuota: 0,
+          deductionMode: "auto",
+          deductionManual: 0,
+          remainingMode: "auto",
+          remainingManual: 0,
+          settlementUnit: 100000000,
+          settledMode: "auto",
+          settledManual: 0,
+          carryMode: "auto",
+          carryManual: 0,
+          rate: 0,
+          feeMode: "auto",
+          feeManual: 0
+        };
+
+        if (overrides) {
+          Object.keys(overrides).forEach(function (key) {
+            if (key !== "id") {
+              item[key] = overrides[key];
+            }
+          });
+        }
+
+        item.id = nextId();
+        return item;
+      }
+
+      function nextId() {
+        idSeed += 1;
+        return "item_" + idSeed;
+      }
+
+      function setStatus(message, tone) {
+        els.statusBox.textContent = message;
+        els.statusBox.className = tone === "warn" ? "status warn" : "status";
+      }
+
+      function toInteger(value, fallbackValue) {
+        const parsed = parseInt(value, 10);
+        return Number.isFinite(parsed) ? parsed : fallbackValue;
+      }
+
+      function roundValue(value) {
+        return Math.round((toNumber(value) + Number.EPSILON) * 1000000) / 1000000;
+      }
+
+      function toNumber(value) {
+        const number = Number(value);
+        return Number.isFinite(number) ? number : 0;
+      }
+
+      function nonNegative(value) {
+        return Math.max(toNumber(value), 0);
+      }
+
+      function almostEqual(left, right) {
+        return Math.abs(toNumber(left) - toNumber(right)) < 0.000001;
+      }
+
+      function formatNumber(value, maxFractionDigits) {
+        return roundValue(value).toLocaleString("zh-CN", {
+          minimumFractionDigits: 0,
+          maximumFractionDigits: typeof maxFractionDigits === "number" ? maxFractionDigits : 6
+        });
+      }
+
+      function formatRate(value) {
+        return toNumber(value).toLocaleString("zh-CN", {
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 8
+        });
+      }
+
+      function formatDateTimeDisplay(value) {
+        if (!value) {
+          return "";
+        }
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) {
+          return String(value);
+        }
+        return date.getFullYear() + "-" +
+          String(date.getMonth() + 1).padStart(2, "0") + "-" +
+          String(date.getDate()).padStart(2, "0") + " " +
+          String(date.getHours()).padStart(2, "0") + ":" +
+          String(date.getMinutes()).padStart(2, "0");
+      }
+
+      function escapeHtml(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function escapeAttr(value) {
+        return escapeHtml(value);
+      }
+
+      function sanitizeFileName(value) {
+        return String(value).replace(/[\\/:*?"<>|]+/g, "_");
+      }
+    })();
+  </script>
+</body>
+</html>
+
